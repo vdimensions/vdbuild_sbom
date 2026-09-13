@@ -5,32 +5,32 @@
     <!-- 
      | netcoreapp 
      -->
-    <When Condition="'$(TargetFramework)' == 'netcorapp3.0'">
+    <When Condition="'$(TargetFramework)' == 'netcoreapp3.0'">
       <ItemGroup>
         <PackageReference Update="Microsoft.NET.Test.Sdk" Version="17.3.2" />
       </ItemGroup>
     </When>
-    <When Condition="'$(TargetFramework)' == 'netcorapp2.2'">
+    <When Condition="'$(TargetFramework)' == 'netcoreapp2.2'">
       <ItemGroup>
         <PackageReference Update="Microsoft.NET.Test.Sdk" Version="17.3.2" />
       </ItemGroup>
     </When>
-    <When Condition="'$(TargetFramework)' == 'netcorapp2.1'">
+    <When Condition="'$(TargetFramework)' == 'netcoreapp2.1'">
       <ItemGroup>
         <PackageReference Update="Microsoft.NET.Test.Sdk" Version="17.3.2" />
       </ItemGroup>
     </When>
-    <When Condition="'$(TargetFramework)' == 'netcorapp2.0'">
+    <When Condition="'$(TargetFramework)' == 'netcoreapp2.0'">
       <ItemGroup>
         <PackageReference Update="Microsoft.NET.Test.Sdk" Version="17.3.2" />
       </ItemGroup>
     </When>
-    <When Condition="'$(TargetFramework)' == 'netcorapp1.1'">
+    <When Condition="'$(TargetFramework)' == 'netcoreapp1.1'">
       <ItemGroup>
         <PackageReference Update="Microsoft.NET.Test.Sdk" Version="17.3.2" />
       </ItemGroup>
     </When>
-    <When Condition="'$(TargetFramework)' == 'netcorapp1.0'">
+    <When Condition="'$(TargetFramework)' == 'netcoreapp1.0'">
       <ItemGroup>
         <PackageReference Update="Microsoft.NET.Test.Sdk" Version="17.3.2" />
       </ItemGroup>

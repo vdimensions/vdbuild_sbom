@@ -49,7 +49,8 @@
     <Import Project="$(MSBuildThisFileDirectory)/vdimensions/VDimensions.MSBuild.Sdk.Versioning.targets" />
     <Import Project="$(MSBuildThisFileDirectory)/vdimensions/VDimensions.MSBuild.Sdk.Multitargeting.targets" />
     <Import Project="$(MSBuildThisFileDirectory)/vdimensions/VDimensions.MSBuild.Sdk.ExternalAnnotations.targets" />
-    <!-- 3rd party -->    
+    <!-- 3rd party -->
+    <Import Project="$(MSBuildThisFileDirectory)/3rd_party/htmlagilitypack/HtmlAgilityPack.targets" />
     <Import Project="$(MSBuildThisFileDirectory)/3rd_party/JetBrains.Annotations.targets" />
     <Import Project="$(MSBuildThisFileDirectory)/3rd_party/kajabity.tools/Kajabity.Tools.Java.targets" />
     <Import Project="$(MSBuildThisFileDirectory)/3rd_party/log4net.targets" />
@@ -59,5 +60,6 @@
     <Import Project="$(MSBuildThisFileDirectory)/3rd_party/nunit/NUnit.targets" />
     <Import Project="$(MSBuildThisFileDirectory)/3rd_party/nunit/NUnit3TestAdapter.targets" />
     <Import Project="$(MSBuildThisFileDirectory)/3rd_party/System.Data.SQLite.Core.targets" />
+    <Import Project="$(MSBuildThisFileDirectory)/3rd_party/TagLibSharp.targets" />
     <Import Project="$(MSBuildThisFileDirectory)/3rd_party/YamlDotNet.targets" />
 </Project>

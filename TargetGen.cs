@@ -13,7 +13,7 @@ var options = new Options();
 RecursivelyCollectDirectoryStructure(Directory.GetCurrentDirectory(), directories);
 for (int i = 0, c = directories.Count; i < c; i++)
 {
-    referenceDefs.AddRange(Directory.GetFiles(directories[i], "*.versions.json"));
+    referenceDefs.AddRange(Directory.GetFiles(directories[i], "*.versions.json?"));
 }
 for (int i = 0, c = referenceDefs.Count; i < c; i++)
 {
@@ -39,7 +39,11 @@ static void ExpandDefinition(string definitionFile, Options options)
     {
         using var inputStream = File.OpenRead(definitionFile);
         // var versionDefinitions = (VersionDefinition)serializer.ReadObject(stream);
-        var outerDictionary = JsonDocument.Parse(inputStream).RootElement.EnumerateObject().ToDictionary(
+        var parseOptions = new JsonDocumentOptions
+        {
+            CommentHandling = JsonCommentHandling.Skip,
+        };
+        var outerDictionary = JsonDocument.Parse(inputStream, parseOptions).RootElement.EnumerateObject().ToDictionary(
             property => property.Name.Trim(),
             property => property.Value.EnumerateObject().ToDictionary(
                 p => p.Name.Trim(),
@@ -281,11 +285,11 @@ public sealed class ReferenceDefinition
                 {
                     if (string.IsNullOrEmpty(tfm))
                     {
-                        Console.WriteLine($"> [FAIL] {name} tfm=FALLBACK, minVersion={minVersion}, maxVersion={maxVersion}");
+                        Console.WriteLine($"! [ER] {name} tfm=FALLBACK, minVersion={minVersion}, maxVersion={maxVersion}");
                     }
                     else
                     {
-                        Console.WriteLine($"> [FAIL] {name} tfm={tfm}, minVersion={minVersion}, maxVersion={maxVersion}");
+                        Console.WriteLine($"! [ER] {name} tfm={tfm}, minVersion={minVersion}, maxVersion={maxVersion}");
                         targetFrameworkDefinitions.Add(new TargetFrameworkDefinition(tfm, null));
                     }
                 }
@@ -310,10 +314,12 @@ public sealed class ReferenceDefinition
 
         if (totalNonFallbacCount == 0)
         {
-            targetFrameworkDefinitions.Clear();
+            return new ReferenceDefinition(name, Array.Empty<TargetFrameworkDefinition>(), fallbackDefinition);
         }
-
-        return new ReferenceDefinition(name, targetFrameworkDefinitions, fallbackDefinition);
+        else
+        {
+            return new ReferenceDefinition(name, targetFrameworkDefinitions, fallbackDefinition);
+        }
     }
 
     private ReferenceDefinition(string name, IReadOnlyList<TargetFrameworkDefinition> targetFrameworkDefinitions, TargetFrameworkDefinition? targetFrameworkDefinitionFallback = null)
