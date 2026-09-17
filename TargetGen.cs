@@ -4,21 +4,29 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Text.Json;
+// TODO: parse from args
+var options = new Options()
+{
+    BrandPrefix = "VDimensions.BoM."
+};
 
 var directories = new List<string>();
 var referenceDefs = new List<string>();
-// TODO: parse from args
-var options = new Options();
+var projects = new HashSet<string>();
 
 RecursivelyCollectDirectoryStructure(Directory.GetCurrentDirectory(), directories);
+
 for (int i = 0, c = directories.Count; i < c; i++)
 {
-    referenceDefs.AddRange(Directory.GetFiles(directories[i], "*.versions.json?"));
+    referenceDefs.AddRange(Directory.GetFiles(directories[i], "versions.jsonc"));
 }
+
 for (int i = 0, c = referenceDefs.Count; i < c; i++)
 {
-    ExpandDefinition(referenceDefs[i], options);
+    ExpandDefinition(options, referenceDefs[i], projects);
 }
+
+CreateSlnx(options, projects);
 
 return;
 
@@ -33,12 +41,11 @@ static void RecursivelyCollectDirectoryStructure(string directory, ICollection<s
     }
 }
 
-static void ExpandDefinition(string definitionFile, Options options)
+static void ExpandDefinition(Options options, string definitionFile, ICollection<string> projects)
 {
     try
     {
         using var inputStream = File.OpenRead(definitionFile);
-        // var versionDefinitions = (VersionDefinition)serializer.ReadObject(stream);
         var parseOptions = new JsonDocumentOptions
         {
             CommentHandling = JsonCommentHandling.Skip,
@@ -56,18 +63,63 @@ static void ExpandDefinition(string definitionFile, Options options)
             outerDictionary[nameof(VersionDefinition.Min)],
             outerDictionary[nameof(VersionDefinition.Max)]
         );
+        var baseDirectory = Path.GetDirectoryName(definitionFile)!;
+        var referenceName = new DirectoryInfo(baseDirectory).Name;
         var referenceDefinition = ReferenceDefinition.Create(
-            Path.GetFileNameWithoutExtension(Path.GetFileNameWithoutExtension(definitionFile)),
+            // Path.GetFileNameWithoutExtension(Path.GetFileNameWithoutExtension(definitionFile)),
+            referenceName,
+            $"{options.BrandPrefix}{referenceName}",
             versionDefinitions
         );
-        var targetOuptuFile = Path.Combine(Path.GetDirectoryName(definitionFile)!, $"{referenceDefinition.Name}.targets");
-        using var outputStream = File.Open(targetOuptuFile, FileMode.Create);
-        WriteTargetFile(options, referenceDefinition, outputStream);
+        
+        var outputFolder = baseDirectory;
+        if (!Directory.Exists(outputFolder))
+        {
+            Directory.CreateDirectory(outputFolder);
+        }
+
+        var targetOuptutFile = Path.Combine(outputFolder, $"{referenceDefinition.TargetFileName}.targets");
+        using var targetOutputStream = File.Open(targetOuptutFile, FileMode.Create);
+        WriteTargetFile(options, referenceDefinition, targetOutputStream);
+
+        #region Write msbuild project
+        var msbuildOutputFile = Path.Combine(outputFolder, $"{referenceDefinition.TargetFileName}.csproj");
+        using var msbuildFileStream = File.Open(msbuildOutputFile, FileMode.Create);
+        using var msbuildWriter = new StreamWriter(msbuildFileStream, Encoding.UTF8);
+        msbuildWriter.Write("""
+<?xml version="1.0" encoding="utf-8"?>
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+
+    <Description>
+      VDimensions SBoM wrapper for {0}
+    </Description>
+  </PropertyGroup>
+</Project>
+""", referenceDefinition.Name);
+        msbuildWriter.Flush();
+        projects.Add(msbuildOutputFile);
+        #endregion
     }
     catch (Exception ex)
     {
         Console.Error.WriteLine($"> An error occurred: {ex.Message}\n{ex.StackTrace}");
     }
+}
+
+static void CreateSlnx(Options options, IReadOnlyCollection<string> projects)
+{
+    var slnxFile = $"{options.BrandPrefix}slnx";
+    using var slnxFileStream = File.Open(slnxFile, FileMode.Create);
+    using var slnxWriter = new StreamWriter(slnxFileStream, Encoding.UTF8);
+    slnxWriter.WriteLine("<Solution>");
+    foreach (var project in projects)
+    {
+        slnxWriter.WriteLine("  <Project Path=\"{0}\" />", project);
+    }
+    slnxWriter.WriteLine("</Solution>");
+    slnxWriter.Flush();
 }
 
 static string Indent(int level, int spacesPerIndentation = 2) 
@@ -169,7 +221,8 @@ static void WritePackageReferenceItemGroup(ReferenceDefinition referenceDefiniti
 public sealed class Options
 {
     public bool OnlyEmitManagePackageVersionsCentrally { get; set; } = false;
-    public string OutputTargetsFile { get; set; } = null;
+    public string? OutputTargetsFile { get; set; } = null;
+    public string? BrandPrefix { get; set; }
 }
 
 public sealed class VersionDefinition
@@ -238,12 +291,12 @@ public sealed class ReferenceDefinition
     ];
 
 
-    public static ReferenceDefinition Create(string name, VersionDefinition versionDefinitions)
+    public static ReferenceDefinition Create(string name, string targetFileName, VersionDefinition versionDefinitions)
     {
         var targetFrameworkDefinitions = new List<TargetFrameworkDefinition>(
             Math.Max(versionDefinitions.Max.Count, versionDefinitions.Min.Count)
         );
-        TargetFrameworkDefinition fallbackDefinition = null;
+        TargetFrameworkDefinition? fallbackDefinition = null;
         var totalNonFallbacCount = 0;
 
         foreach (var versionGroup in DotnetVersionGroups)
@@ -285,11 +338,11 @@ public sealed class ReferenceDefinition
                 {
                     if (string.IsNullOrEmpty(tfm))
                     {
-                        Console.WriteLine($"! [ER] {name} tfm=FALLBACK, minVersion={minVersion}, maxVersion={maxVersion}");
+                        Console.WriteLine($"[miss] {name} tfm=FALLBACK, minVersion={minVersion}, maxVersion={maxVersion}");
                     }
                     else
                     {
-                        Console.WriteLine($"! [ER] {name} tfm={tfm}, minVersion={minVersion}, maxVersion={maxVersion}");
+                        Console.WriteLine($"[miss] {name} tfm={tfm}, minVersion={minVersion}, maxVersion={maxVersion}");
                         targetFrameworkDefinitions.Add(new TargetFrameworkDefinition(tfm, null));
                     }
                 }
@@ -298,14 +351,14 @@ public sealed class ReferenceDefinition
                     var versionRange = new VersionRange(minVersion, maxVersion);
                     if (string.IsNullOrEmpty(tfm))
                     {
-                        Console.WriteLine($"> [OK] {name} tfm=FALLBACK, minVersion={minVersion}, maxVersion={maxVersion}");
+                        Console.WriteLine($"[hit] {name} tfm=FALLBACK, minVersion={minVersion}, maxVersion={maxVersion}");
                         fallbackDefinition = new TargetFrameworkDefinition(tfm, versionRange);
                     }
                     else
                     {
 
                         totalNonFallbacCount++;
-                        Console.WriteLine($"> [OK] {name} tfm={tfm}, minVersion={minVersion}, maxVersion={maxVersion}");
+                        Console.WriteLine($"[hit] {name} tfm={tfm}, minVersion={minVersion}, maxVersion={maxVersion}");
                         targetFrameworkDefinitions.Add(new TargetFrameworkDefinition(tfm, versionRange));
                     }
                 }
@@ -314,22 +367,24 @@ public sealed class ReferenceDefinition
 
         if (totalNonFallbacCount == 0)
         {
-            return new ReferenceDefinition(name, Array.Empty<TargetFrameworkDefinition>(), fallbackDefinition);
+            return new ReferenceDefinition(name, targetFileName, Array.Empty<TargetFrameworkDefinition>(), fallbackDefinition);
         }
         else
         {
-            return new ReferenceDefinition(name, targetFrameworkDefinitions, fallbackDefinition);
+            return new ReferenceDefinition(name, targetFileName, targetFrameworkDefinitions, fallbackDefinition);
         }
     }
 
-    private ReferenceDefinition(string name, IReadOnlyList<TargetFrameworkDefinition> targetFrameworkDefinitions, TargetFrameworkDefinition? targetFrameworkDefinitionFallback = null)
+    private ReferenceDefinition(string name, string? targetFileName, IReadOnlyList<TargetFrameworkDefinition> targetFrameworkDefinitions, TargetFrameworkDefinition? targetFrameworkDefinitionFallback = null)
     {
         Name = name;
+        TargetFileName = targetFileName ?? name;
         TargetFrameworkDefinitions = targetFrameworkDefinitions;
         TargetFrameworkDefinitionFallback = targetFrameworkDefinitionFallback;
     }
 
     public string Name { get; }
+    public string TargetFileName { get; }
     public IReadOnlyList<TargetFrameworkDefinition> TargetFrameworkDefinitions { get; }
     public TargetFrameworkDefinition? TargetFrameworkDefinitionFallback { get; }
 }

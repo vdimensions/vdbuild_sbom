@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <PropertyGroup>
+    <!-- make MSBuild track this file for incremental builds. -->
+    <!-- ref https://blogs.msdn.microsoft.com/msbuild/2005/09/26/how-to-ensure-changes-to-a-custom-target-file-prompt-a-rebuild/ -->
+    <MSBuildAllProjects>$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+    <TargetFramework>netstandard2.0</TargetFramework>
+
+    <!-- Prevent the compiler from generating/copying a .dll to bin/ -->
+    <CopyBuildOutputToOutputDirectory>false</CopyBuildOutputToOutputDirectory>
+    <!-- Tell NuGet pack to completely ignore DLL output for TFMs -->
+    <IncludeBuildOutput>false</IncludeBuildOutput>
+    <TargetsForTfmSpecificBuildOutput />
+    <!-- Suppress dependency tracking and empty package warnings -->
+    <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
+    <NoPackageAnalysis>true</NoPackageAnalysis>
+
+    <!-- Set development dependency flag -->
+    <DevelopmentDependency>true</DevelopmentDependency>
+  </PropertyGroup>
+    
+  <PropertyGroup>
+    <License>Apache-2.0</License>
+    <Authors>Virtual Dimensions</Authors>
+    <CopyrightYearSince>2017</CopyrightYearSince>
+  </PropertyGroup>
+
+  <PropertyGroup Label="Packaging">
+    <PackageOutputPath>$(MSBuildThisFileDirectory)../dist</PackageOutputPath>
+    <PackageReadmeFile Condition="Exists('$(MSBuildProjectDirectory)/README.md')">README.md</PackageReadmeFile>
+    <PackageLicenseExpression Condition=" '$(PackageLicenseFile)' == '' AND '$(PackageLicenseExpression)' == '' AND '$(License)' != '' ">$(License)</PackageLicenseExpression>
+  </PropertyGroup>
+
+  <PropertyGroup>
+    <VDimensionsBuildVersion>1.*</VDimensionsBuildVersion>
+  </PropertyGroup>
+</Project>

@@ -1,8 +1,0 @@
-﻿<Project>
-  <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
-    <PackageVersion Include="Microsoft.SourceLink.Gitee" Version="10.0.201" />
-  </ItemGroup>
-  <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
-    <PackageReference Update="Microsoft.SourceLink.Gitee" Version="10.0.201" />
-  </ItemGroup>
-</Project>

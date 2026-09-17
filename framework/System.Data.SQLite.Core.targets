@@ -1,6 +1,0 @@
-<?xml version="1.0" encoding="utf-8"?>
-<Project>
-  <ItemGroup>
-    <PackageReference Update="System.Data.SQLite.Core" Version="[1.0.113.7,)" />
-  </ItemGroup>
-</Project>
