@@ -14,7 +14,8 @@ var directories = new List<string>();
 var referenceDefs = new List<string>();
 var projects = new HashSet<string>();
 
-RecursivelyCollectDirectoryStructure(Directory.GetCurrentDirectory(), directories);
+var currentDirectory = Directory.GetCurrentDirectory();
+RecursivelyCollectDirectoryStructure(currentDirectory, directories);
 
 for (int i = 0, c = directories.Count; i < c; i++)
 {
@@ -26,7 +27,7 @@ for (int i = 0, c = referenceDefs.Count; i < c; i++)
     ExpandDefinition(options, referenceDefs[i], projects);
 }
 
-CreateSlnx(options, projects, "  ");
+CreateSlnx(options, projects, currentDirectory, "  ");
 
 return;
 
@@ -68,7 +69,6 @@ static void ExpandDefinition(Options options, string definitionFile, ICollection
         var baseDirectory = Path.GetDirectoryName(definitionFile)!;
         var referenceName = new DirectoryInfo(baseDirectory).Name;
         var referenceDefinition = ReferenceDefinition.Create(
-            // Path.GetFileNameWithoutExtension(Path.GetFileNameWithoutExtension(definitionFile)),
             referenceName,
             $"{options.BrandPrefix}{referenceName}",
             versionDefinitions
@@ -93,9 +93,8 @@ static void ExpandDefinition(Options options, string definitionFile, ICollection
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <OutputType>Library</OutputType>
-
     <Description>
-      VDimensions SBoM wrapper for {0}
+      VDimensions SBOM wrapper for the '{0} dependency.
     </Description>
   </PropertyGroup>
 </Project>
@@ -110,7 +109,7 @@ static void ExpandDefinition(Options options, string definitionFile, ICollection
     }
 }
 
-static void CreateSlnx(Options options, IReadOnlyCollection<string> projects, string indentStr)
+static void CreateSlnx(Options options, IReadOnlyCollection<string> projects, string currentDirectory, string indentStr)
 {
     var slnxFile = $"{options.BrandPrefix}slnx";
     using var slnxFileStream = File.Open(slnxFile, FileMode.Create);
@@ -118,7 +117,10 @@ static void CreateSlnx(Options options, IReadOnlyCollection<string> projects, st
     slnxWriter.WriteLine("<Solution>");
     foreach (var project in projects)
     {
-        slnxWriter.WriteLine("{0}<Project Path=\"{1}\" />", indentStr, project);
+        var projectPath = project.StartsWith(currentDirectory, StringComparison.Ordinal)
+            ? project.Substring(currentDirectory.Length).TrimStart('/').TrimStart('\\')
+            : project;
+        slnxWriter.WriteLine("{0}<Project Path=\"{1}\" />", indentStr, projectPath);
     }
     slnxWriter.WriteLine("</Solution>");
     slnxWriter.Flush();

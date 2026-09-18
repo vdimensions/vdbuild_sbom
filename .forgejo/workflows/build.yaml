@@ -40,12 +40,13 @@ jobs:
         env:
           DOTNET_CLI_TELEMETRY_OPTOUT: true
           FEED_URL: "${{ vars.LOCAL_NUGET_FEED_URL }}"
-          RUN_NUMBER: ${{ forgejo.run_number }}
+          RUN_NUMBER: "${{ forgejo.run_number }}"
         run: |
           cat <<EOF > nuget.config
           <?xml version="1.0" encoding="utf-8"?>
           <configuration>
             <packageSources>
+              <clear />
               <add key="local" value="${FEED_URL}" protocolVersion="3" allowInsecureConnections="true" />
             </packageSources>
           </configuration>
@@ -66,20 +67,21 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <configuration>
             <packageSources>
-              <add key="forgejo-ci" value="${FEED_URL}" protocolVersion="2" allowInsecureConnections="true" />
+              <clear />
+              <add key="forgejo" value="${FEED_URL}" protocolVersion="2" allowInsecureConnections="true" />
             </packageSources>
             <packageSourceCredentials>
-              <forgejo-ci>
+              <forgejo>
                 <add key="Username" value="${FEED_USR}" />
                 <add key="ClearTextPassword" value="${FEED_PWD}" />
-              </forgejo-ci>
+              </forgejo>
             </packageSourceCredentials>
           </configuration>
           EOF
 
-          dotnet nuget push dist/*.nupkg --source "forgejo-ci" --skip-duplicate
+          dotnet nuget push dist/*.nupkg --source "forgejo" --skip-duplicate
 
-      - name: Push Packages (Hosted)
+      - name: Push Packages (Hosted Feed)
         if: forgejo.ref_name == 'master'
         env:
           DOTNET_CLI_TELEMETRY_OPTOUT: true
@@ -91,6 +93,7 @@ jobs:
           <?xml version="1.0" encoding="utf-8"?>
           <configuration>
             <packageSources>
+              <clear />
               <add key="hosted" value="${FEED_URL}" protocolVersion="3" allowInsecureConnections="true" />
             </packageSources>
             <packageSourceCredentials>

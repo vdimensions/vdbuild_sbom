@@ -14,7 +14,9 @@
     <!-- Suppress dependency tracking and empty package warnings -->
     <SuppressDependenciesWhenPacking>true</SuppressDependenciesWhenPacking>
     <NoPackageAnalysis>true</NoPackageAnalysis>
-
+    <!-- Force-disable .NET 10 empty symbols generation loops -->
+    <IncludeSymbols>false</IncludeSymbols>
+    <IncludeSource>false</IncludeSource>
     <!-- Set development dependency flag -->
     <DevelopmentDependency>true</DevelopmentDependency>
   </PropertyGroup>
@@ -32,6 +34,6 @@
   </PropertyGroup>
 
   <PropertyGroup>
-    <VDimensionsBuildVersion>1.*</VDimensionsBuildVersion>
+    <VDimensionsBuildVersion>1.0.39</VDimensionsBuildVersion>
   </PropertyGroup>
 </Project>

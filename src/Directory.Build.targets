@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project>
+  <PropertyGroup>
+    <!-- make MSBuild track this file for incremental builds. -->
+    <!-- ref https://blogs.msdn.microsoft.com/msbuild/2005/09/26/how-to-ensure-changes-to-a-custom-target-file-prompt-a-rebuild/ -->
+    <MSBuildAllProjects>$(MSBuildAllProjects);$(MSBuildThisFileFullPath)</MSBuildAllProjects>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Include="$(MSBuildProjectDirectory)\README.md"
+          Condition="Exists('$(MSBuildProjectDirectory)\README.md')"
+          Pack="true"
+          PackagePath="" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Version="$(VDimensionsBuildVersion)" Include="VDimensions.Build.Copyrighting" PrivateAssets="all" />
+    <PackageReference Version="$(VDimensionsBuildVersion)" Include="VDimensions.Build.Defaults" PrivateAssets="all" />
+    <PackageReference Version="$(VDimensionsBuildVersion)" Include="VDimensions.Build.Packaging" PrivateAssets="all" />
+    <PackageReference Version="$(VDimensionsBuildVersion)" Include="VDimensions.Build.TargetInclusion" PrivateAssets="all" />
+    <PackageReference Version="$(VDimensionsBuildVersion)" Include="VDimensions.Build.Versioning" PrivateAssets="all" />
+  </ItemGroup>
+</Project>
