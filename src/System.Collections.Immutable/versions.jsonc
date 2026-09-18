@@ -1,0 +1,28 @@
+{
+    "max": {
+        "net5.0": "10.0.12",
+
+        "netcoreapp2.0": "10.0.12",
+
+        "netstandard2.0": "10.0.12",
+        "netstandard1.0": "5.0.0",      // deprecated
+
+        "net461": "10.0.12",
+        "net45": "5.0.0",               // deprecated
+
+        "": "10.0.12"
+    },
+    "min": {
+        "net5.0": "7.0.0",
+
+        "netcoreapp2.0": "7.0.0",
+
+        "netstandard2.0": "7.0.0",
+        "netstandard1.0": "1.2.0",      // deprecated
+
+        "net461": "7.0.0",
+        "net45": "1.2.0",               // deprecated
+
+        "": "7.0.0"
+    }
+}

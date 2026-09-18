@@ -26,7 +26,7 @@ for (int i = 0, c = referenceDefs.Count; i < c; i++)
     ExpandDefinition(options, referenceDefs[i], projects);
 }
 
-CreateSlnx(options, projects);
+CreateSlnx(options, projects, "  ");
 
 return;
 
@@ -52,16 +52,18 @@ static void ExpandDefinition(Options options, string definitionFile, ICollection
         };
         var outerDictionary = JsonDocument.Parse(inputStream, parseOptions).RootElement.EnumerateObject().ToDictionary(
             property => property.Name.Trim(),
-            property => property.Value.EnumerateObject().ToDictionary(
-                p => p.Name.Trim(),
-                p => p.Value.ToString().Trim(),
-                StringComparer.Ordinal
-            ),
+            property => {
+                return property.Value.EnumerateObject().ToDictionary(
+                    p => p.Name.Trim(),
+                    p => p.Value.ToString().Trim(),
+                    StringComparer.Ordinal
+                );
+            },
             StringComparer.OrdinalIgnoreCase
         );
         var versionDefinitions = new VersionDefinition(
-            outerDictionary[nameof(VersionDefinition.Min)],
-            outerDictionary[nameof(VersionDefinition.Max)]
+            (IReadOnlyDictionary<string, string>) outerDictionary[nameof(VersionDefinition.Min)],
+            (IReadOnlyDictionary<string, string>) outerDictionary[nameof(VersionDefinition.Max)]
         );
         var baseDirectory = Path.GetDirectoryName(definitionFile)!;
         var referenceName = new DirectoryInfo(baseDirectory).Name;
@@ -108,7 +110,7 @@ static void ExpandDefinition(Options options, string definitionFile, ICollection
     }
 }
 
-static void CreateSlnx(Options options, IReadOnlyCollection<string> projects)
+static void CreateSlnx(Options options, IReadOnlyCollection<string> projects, string indentStr)
 {
     var slnxFile = $"{options.BrandPrefix}slnx";
     using var slnxFileStream = File.Open(slnxFile, FileMode.Create);
@@ -116,20 +118,10 @@ static void CreateSlnx(Options options, IReadOnlyCollection<string> projects)
     slnxWriter.WriteLine("<Solution>");
     foreach (var project in projects)
     {
-        slnxWriter.WriteLine("  <Project Path=\"{0}\" />", project);
+        slnxWriter.WriteLine("{0}<Project Path=\"{1}\" />", indentStr, project);
     }
     slnxWriter.WriteLine("</Solution>");
     slnxWriter.Flush();
-}
-
-static string Indent(int level, int spacesPerIndentation = 2) 
-{
-    var indents = new StringBuilder();
-    for (int i = 0, c = level*spacesPerIndentation; i < c; i++)
-    {
-        indents.Append(' ');
-    }
-    return indents.ToString();
 }
 
 static void WriteTargetFile(Options options, ReferenceDefinition referenceDefinition, Stream outputStream)
@@ -137,83 +129,88 @@ static void WriteTargetFile(Options options, ReferenceDefinition referenceDefini
     using var writer = new StreamWriter(outputStream, Encoding.UTF8);
     writer.WriteLine("<Project>");
 
+    string indent1 = "  ";
+    string indent2 = $"{indent1}{indent1}";
+    string indent3 = $"{indent1}{indent2}";
+    string indent4 = $"{indent1}{indent3}";
+
     if (referenceDefinition.TargetFrameworkDefinitions.Count > 0)
     {
-        writer.WriteLine("{0}<Choose>", Indent(1));
+        writer.WriteLine("{0}<Choose>", indent1);
         foreach (var targetFrameworkDefinition in referenceDefinition.TargetFrameworkDefinitions)
         {
-            writer.WriteLine("{0}<When Condition=\" '$(TargetFramework)' == '{1}' \">", Indent(2), targetFrameworkDefinition.TargetFramework);
-            WritePackageVersion(options, referenceDefinition, targetFrameworkDefinition, writer, 3);
-            writer.WriteLine("{0}</When>", Indent(2));
+            writer.WriteLine("{0}<When Condition=\" '$(TargetFramework)' == '{1}' \">", indent2, targetFrameworkDefinition.TargetFramework);
+            WritePackageVersion(options, referenceDefinition, targetFrameworkDefinition, writer, indent3, indent4);
+            writer.WriteLine("{0}</When>", indent2);
         }
         if (referenceDefinition.TargetFrameworkDefinitionFallback != null)
         {
-            writer.WriteLine("{0}<Otherwise>", Indent(2));
-            WritePackageVersion(options, referenceDefinition, referenceDefinition.TargetFrameworkDefinitionFallback, writer, 3);
-            writer.WriteLine("{0}</Otherwise>", Indent(2));
+            writer.WriteLine("{0}<Otherwise>", indent2);
+            WritePackageVersion(options, referenceDefinition, referenceDefinition.TargetFrameworkDefinitionFallback, writer, indent3, indent4);
+            writer.WriteLine("{0}</Otherwise>", indent2);
         }
-        writer.WriteLine("{0}</Choose>", Indent(1));
+        writer.WriteLine("{0}</Choose>", indent1);
     }
     else if (referenceDefinition.TargetFrameworkDefinitionFallback != null)
     {
-        WritePackageVersion(options, referenceDefinition, referenceDefinition.TargetFrameworkDefinitionFallback, writer, 1);
+        WritePackageVersion(options, referenceDefinition, referenceDefinition.TargetFrameworkDefinitionFallback, writer, indent1, indent2);
     }
 
     writer.WriteLine("</Project>");
     writer.Flush();
 }
 
-static void WritePackageVersion(Options options, ReferenceDefinition referenceDefinition, TargetFrameworkDefinition targetFrameworkDefinition, TextWriter writer, int indent)
+static void WritePackageVersion(Options options, ReferenceDefinition referenceDefinition, TargetFrameworkDefinition targetFrameworkDefinition, TextWriter writer, string indentStr, string innerIndentStr)
 {
-    WritePackageVersionItemGroup(referenceDefinition, targetFrameworkDefinition, writer, indent);
+    WritePackageVersionItemGroup(referenceDefinition, targetFrameworkDefinition, writer, indentStr, innerIndentStr);
     if (!options.OnlyEmitManagePackageVersionsCentrally)
     {
-        WritePackageReferenceItemGroup(referenceDefinition, targetFrameworkDefinition, writer, indent);
+        WritePackageReferenceItemGroup(referenceDefinition, targetFrameworkDefinition, writer, indentStr, innerIndentStr);
     }
 }
 
-static void WritePackageVersionItemGroup(ReferenceDefinition referenceDefinition, TargetFrameworkDefinition targetFrameworkDefinition, TextWriter writer, int indent)
+static void WritePackageVersionItemGroup(ReferenceDefinition referenceDefinition, TargetFrameworkDefinition targetFrameworkDefinition, TextWriter writer, string indentStr, string innerIndentStr)
 {
-    writer.WriteLine("{0}<ItemGroup Condition=\" '$(ManagePackageVersionsCentrally)' == 'true' \">", Indent(indent));
+    writer.WriteLine("{0}<ItemGroup Condition=\" '$(ManagePackageVersionsCentrally)' == 'true' \">", indentStr);
     if (targetFrameworkDefinition.VersionRange != null)
     {
         if (StringComparer.Ordinal.Equals(targetFrameworkDefinition.VersionRange.MaxVersion, targetFrameworkDefinition.VersionRange.MinVersion))
         {
-            writer.WriteLine("{0}<PackageVersion Include=\"{1}\" Version=\"{2}\" />", Indent(indent + 1), referenceDefinition.Name, targetFrameworkDefinition.VersionRange.MaxVersion);
+            writer.WriteLine("{0}<PackageVersion Include=\"{1}\" Version=\"{2}\" />", innerIndentStr, referenceDefinition.Name, targetFrameworkDefinition.VersionRange.MaxVersion);
         }
         else
         {
-            writer.WriteLine("{0}<PackageVersion Include=\"{1}\" Version=\"{2}\" Condition=\" '$(OutputType)' != 'Library' \" />", Indent(indent + 1), referenceDefinition.Name, targetFrameworkDefinition.VersionRange.MaxVersion);
-            writer.WriteLine("{0}<PackageVersion Include=\"{1}\" Version=\"{2}\" Condition=\" '$(OutputType)' == 'Library' \" />", Indent(indent + 1), referenceDefinition.Name, targetFrameworkDefinition.VersionRange.MinVersion);
+            writer.WriteLine("{0}<PackageVersion Include=\"{1}\" Version=\"{2}\" Condition=\" '$(OutputType)' != 'Library' \" />", innerIndentStr, referenceDefinition.Name, targetFrameworkDefinition.VersionRange.MaxVersion);
+            writer.WriteLine("{0}<PackageVersion Include=\"{1}\" Version=\"{2}\" Condition=\" '$(OutputType)' == 'Library' \" />", innerIndentStr, referenceDefinition.Name, targetFrameworkDefinition.VersionRange.MinVersion);
         }
     }
     else
     {
-        writer.WriteLine("{0}<PackageVersion Remove=\"{1}\" />", Indent(indent + 1), referenceDefinition.Name);
+        writer.WriteLine("{0}<PackageVersion Remove=\"{1}\" />", innerIndentStr, referenceDefinition.Name);
     }
-    writer.WriteLine("{0}</ItemGroup>", Indent(indent));
+    writer.WriteLine("{0}</ItemGroup>", indentStr);
 }
 
-static void WritePackageReferenceItemGroup(ReferenceDefinition referenceDefinition, TargetFrameworkDefinition targetFrameworkDefinition, TextWriter writer, int indent)
+static void WritePackageReferenceItemGroup(ReferenceDefinition referenceDefinition, TargetFrameworkDefinition targetFrameworkDefinition, TextWriter writer, string indentStr, string innnerIndentStr)
 {
-    writer.WriteLine("{0}<ItemGroup Condition=\" '$(ManagePackageVersionsCentrally)' != 'true' \">", Indent(indent));
+    writer.WriteLine("{0}<ItemGroup Condition=\" '$(ManagePackageVersionsCentrally)' != 'true' \">", indentStr);
     if (targetFrameworkDefinition.VersionRange != null)
     {
         if (StringComparer.Ordinal.Equals(targetFrameworkDefinition.VersionRange.MaxVersion, targetFrameworkDefinition.VersionRange.MinVersion))
         {
-            writer.WriteLine("{0}<PackageReference Update=\"{1}\" Version=\"{2}\" />", Indent(indent + 1), referenceDefinition.Name, targetFrameworkDefinition.VersionRange.MaxVersion);
+            writer.WriteLine("{0}<PackageReference Update=\"{1}\" Version=\"{2}\" />", innnerIndentStr, referenceDefinition.Name, targetFrameworkDefinition.VersionRange.MaxVersion);
         }
         else
         {
-            writer.WriteLine("{0}<PackageReference Update=\"{1}\" Version=\"{2}\" Condition=\" '$(OutputType)' != 'Library' \" />", Indent(indent + 1), referenceDefinition.Name, targetFrameworkDefinition.VersionRange.MaxVersion);
-            writer.WriteLine("{0}<PackageReference Update=\"{1}\" Version=\"{2}\" Condition=\" '$(OutputType)' == 'Library' \" />", Indent(indent + 1), referenceDefinition.Name, targetFrameworkDefinition.VersionRange.MinVersion);
+            writer.WriteLine("{0}<PackageReference Update=\"{1}\" Version=\"{2}\" Condition=\" '$(OutputType)' != 'Library' \" />", innnerIndentStr, referenceDefinition.Name, targetFrameworkDefinition.VersionRange.MaxVersion);
+            writer.WriteLine("{0}<PackageReference Update=\"{1}\" Version=\"{2}\" Condition=\" '$(OutputType)' == 'Library' \" />", innnerIndentStr, referenceDefinition.Name, targetFrameworkDefinition.VersionRange.MinVersion);
         }
     }
     else
     {
-        writer.WriteLine("{0}<PackageReference Remove=\"{1}\" />", Indent(indent + 1), referenceDefinition.Name);
+        writer.WriteLine("{0}<PackageReference Remove=\"{1}\" />", innnerIndentStr, referenceDefinition.Name);
     }
-    writer.WriteLine("{0}</ItemGroup>", Indent(indent));
+    writer.WriteLine("{0}</ItemGroup>", indentStr);
 }
 #endregion
 
@@ -227,15 +224,15 @@ public sealed class Options
 
 public sealed class VersionDefinition
 {
-    public VersionDefinition(Dictionary<string, string> min, Dictionary<string, string> max)
+    public VersionDefinition(IReadOnlyDictionary<string, string> min, IReadOnlyDictionary<string, string> max)
     {
         Min = min;
         Max = max;
     }
 
-    public Dictionary<string, string> Min { get;}
+    public IReadOnlyDictionary<string, string> Min { get;}
 
-    public Dictionary<string, string> Max { get; }
+    public IReadOnlyDictionary<string, string> Max { get; }
 }
 
 public sealed class VersionRange
