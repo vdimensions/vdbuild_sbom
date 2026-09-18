@@ -7,7 +7,7 @@ using System.Text.Json;
 // TODO: parse from args
 var options = new Options()
 {
-    BrandPrefix = "VDimensions.BoM."
+    BrandPrefix = "VDimensions.Sbom."
 };
 
 var directories = new List<string>();
