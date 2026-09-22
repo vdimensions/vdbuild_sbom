@@ -12,6 +12,7 @@ var options = new Options()
 
 var directories = new List<string>();
 var referenceDefs = new List<string>();
+var definitions = new List<ReferenceDefinition>();
 var projects = new HashSet<string>();
 
 var currentDirectory = Directory.GetCurrentDirectory();
@@ -24,7 +25,13 @@ for (int i = 0, c = directories.Count; i < c; i++)
 
 for (int i = 0, c = referenceDefs.Count; i < c; i++)
 {
-    ExpandDefinition(options, referenceDefs[i], projects);
+    CollectReferenceDefinition(options, referenceDefs[i], definitions);
+}
+
+for (int i = 0, c = definitions.Count; i < c; i++)
+{
+    Console.WriteLine("Writing definition {0}", definitions[i].Name);
+    WriteReferenceDefinition(options, definitions[i], projects);
 }
 
 CreateSlnx(options, projects, currentDirectory, "  ");
@@ -42,7 +49,7 @@ static void RecursivelyCollectDirectoryStructure(string directory, ICollection<s
     }
 }
 
-static void ExpandDefinition(Options options, string definitionFile, ICollection<string> projects)
+static void CollectReferenceDefinition(Options options, string definitionFile, ICollection<ReferenceDefinition> referenceDefinitions)
 {
     try
     {
@@ -69,26 +76,94 @@ static void ExpandDefinition(Options options, string definitionFile, ICollection
         var baseDirectory = Path.GetDirectoryName(definitionFile)!;
         var referenceName = new DirectoryInfo(baseDirectory).Name;
         var referenceDefinition = ReferenceDefinition.Create(
+            baseDirectory,
             referenceName,
             $"{options.BrandPrefix}{referenceName}",
             versionDefinitions
         );
-        
-        var outputFolder = baseDirectory;
-        if (!Directory.Exists(outputFolder))
+
+        referenceDefinitions.Add(referenceDefinition);
+    }
+    catch (Exception ex)
+    {
+        Console.Error.WriteLine($"> An error occurred: {ex.Message}\n{ex.StackTrace}");
+    }
+}
+
+static void WriteToFile(string outputFilePath, Action<StreamWriter> writeAction)
+{
+    using var stream = File.Open(outputFilePath, FileMode.Create);
+    using var writer = new StreamWriter(stream, Encoding.UTF8);
+    writeAction(writer);
+    writer.Flush();
+    stream.Flush();
+}
+
+static void WriteReferenceDefinition(Options options, ReferenceDefinition referenceDefinition, ICollection<string> projects)
+{
+    var outputFolder = referenceDefinition.LocationPath;
+    if (!Directory.Exists(outputFolder))
+    {
+        Directory.CreateDirectory(outputFolder);
+    }
+
+    foreach (var targetFrameworkDefinition in referenceDefinition.TargetFrameworkDefinitions)
+    {
+        var dirPath = Path.Combine(outputFolder, "build", targetFrameworkDefinition.TargetFramework);
+        if (!Directory.Exists(dirPath))
         {
-            Directory.CreateDirectory(outputFolder);
+            Directory.CreateDirectory(dirPath);
         }
+        var isTargetRemoved = targetFrameworkDefinition.VersionRange == null;
+        if (isTargetRemoved)
+        {
+            var targetOuptutFile = Path.Combine(dirPath, $"{referenceDefinition.TargetFileName}.targets");
+            WriteToFile(targetOuptutFile, (writer) => {
+                WriteTargetFile(options, referenceDefinition, targetFrameworkDefinition, writer);
+            });
+            var propsOuptutFile = Path.Combine(dirPath, $"{referenceDefinition.TargetFileName}.props");
+            var propsDefinition = targetFrameworkDefinition.WithVersion("0.0.0-vdbuild-placeholder");
+            WriteToFile(propsOuptutFile, (writer) => {
+                WriteTargetFile(options, referenceDefinition, propsDefinition, writer);
+            });
+        }
+        else
+        {
+            var propsOuptutFile = Path.Combine(dirPath, $"{referenceDefinition.TargetFileName}.props");
+            WriteToFile(propsOuptutFile, (writer) => {
+                WriteTargetFile(options, referenceDefinition, targetFrameworkDefinition, writer);
+            });
+        }
+    }
+    if (referenceDefinition.TargetFrameworkDefinitionFallback != null)
+    {
+        var dirPath = Path.Combine(outputFolder, "build");
+        if (!Directory.Exists(dirPath))
+        {
+            Directory.CreateDirectory(dirPath);
+        }
+        var isTargetRemoved = referenceDefinition.TargetFrameworkDefinitionFallback.VersionRange == null;
+        var targetOuptutFile = Path.Combine(dirPath, $"{referenceDefinition.TargetFileName}.{(isTargetRemoved ? "targets" : "props")}");
+        WriteToFile(targetOuptutFile, (writer) => {
+            WriteTargetFile(options, referenceDefinition, referenceDefinition.TargetFrameworkDefinitionFallback, writer);
+        });
+    }
 
-        var targetOuptutFile = Path.Combine(outputFolder, $"{referenceDefinition.TargetFileName}.targets");
-        using var targetOutputStream = File.Open(targetOuptutFile, FileMode.Create);
-        WriteTargetFile(options, referenceDefinition, targetOutputStream);
+    // var targetOuptutFile = Path.Combine(outputFolder, $"{referenceDefinition.TargetFileName}.targets");
+    // WriteToFile(targetOuptutFile, (writer) => {
+    //     WriteTargetFile(options, referenceDefinition, writer);
+    // });
 
-        #region Write msbuild project
-        var msbuildOutputFile = Path.Combine(outputFolder, $"{referenceDefinition.TargetFileName}.csproj");
-        using var msbuildFileStream = File.Open(msbuildOutputFile, FileMode.Create);
-        using var msbuildWriter = new StreamWriter(msbuildFileStream, Encoding.UTF8);
-        msbuildWriter.Write("""
+    var msbuildOutputFile = Path.Combine(outputFolder, $"{referenceDefinition.TargetFileName}.csproj");
+    WriteToFile(msbuildOutputFile, (writer) => {
+        WriteProjectFile(options, referenceDefinition.Name, writer);
+    });
+    projects.Add(msbuildOutputFile);
+}
+
+static void WriteProjectFile(Options options, string name, StreamWriter writer)
+{
+    writer.Write("""
 <?xml version="1.0" encoding="utf-8"?>
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
@@ -98,37 +173,28 @@ static void ExpandDefinition(Options options, string definitionFile, ICollection
     </Description>
   </PropertyGroup>
 </Project>
-""", referenceDefinition.Name);
-        msbuildWriter.Flush();
-        projects.Add(msbuildOutputFile);
-        #endregion
-    }
-    catch (Exception ex)
-    {
-        Console.Error.WriteLine($"> An error occurred: {ex.Message}\n{ex.StackTrace}");
-    }
+""", name);
 }
 
 static void CreateSlnx(Options options, IReadOnlyCollection<string> projects, string currentDirectory, string indentStr)
 {
     var slnxFile = $"{options.BrandPrefix}slnx";
-    using var slnxFileStream = File.Open(slnxFile, FileMode.Create);
-    using var slnxWriter = new StreamWriter(slnxFileStream, Encoding.UTF8);
-    slnxWriter.WriteLine("<Solution>");
-    foreach (var project in projects)
-    {
-        var projectPath = project.StartsWith(currentDirectory, StringComparison.Ordinal)
-            ? project.Substring(currentDirectory.Length).TrimStart('/').TrimStart('\\')
-            : project;
-        slnxWriter.WriteLine("{0}<Project Path=\"{1}\" />", indentStr, projectPath);
-    }
-    slnxWriter.WriteLine("</Solution>");
-    slnxWriter.Flush();
+    WriteToFile(slnxFile, (writer) => {
+        writer.WriteLine("<Solution>");
+        foreach (var project in projects)
+        {
+            var projectPath = project.StartsWith(currentDirectory, StringComparison.Ordinal)
+                ? project.Substring(currentDirectory.Length).TrimStart('/').TrimStart('\\')
+                : project;
+            writer.WriteLine("{0}<Project Path=\"{1}\" />", indentStr, projectPath);
+        }
+        writer.WriteLine("</Solution>");
+    });
 }
 
-static void WriteTargetFile(Options options, ReferenceDefinition referenceDefinition, Stream outputStream)
+[System.Obsolete]
+static void WriteTargetFile_Old(Options options, ReferenceDefinition referenceDefinition, StreamWriter writer)
 {
-    using var writer = new StreamWriter(outputStream, Encoding.UTF8);
     writer.WriteLine("<Project>");
 
     string indent1 = "  ";
@@ -159,7 +225,18 @@ static void WriteTargetFile(Options options, ReferenceDefinition referenceDefini
     }
 
     writer.WriteLine("</Project>");
-    writer.Flush();
+}
+
+static void WriteTargetFile(Options options, ReferenceDefinition referenceDefinition, TargetFrameworkDefinition targetFrameworkDefinition, StreamWriter writer)
+{
+    writer.WriteLine("<Project>");
+
+    string indent1 = "  ";
+    string indent2 = $"{indent1}{indent1}";
+    
+    WritePackageVersion(options, referenceDefinition, targetFrameworkDefinition, writer, indent1, indent2);
+
+    writer.WriteLine("</Project>");
 }
 
 static void WritePackageVersion(Options options, ReferenceDefinition referenceDefinition, TargetFrameworkDefinition targetFrameworkDefinition, TextWriter writer, string indentStr, string innerIndentStr)
@@ -257,6 +334,15 @@ public sealed class TargetFrameworkDefinition
         VersionRange = versionRange;
     }
 
+    public TargetFrameworkDefinition WithVersion(string version) => WithVersionRange(version, version);
+    public TargetFrameworkDefinition WithVersionRange(string minVersion, string maxVersion)
+    {
+        return new TargetFrameworkDefinition(
+            TargetFramework,
+            new VersionRange(minVersion, maxVersion)
+        );
+    }
+
     public string TargetFramework { get; }
     public VersionRange? VersionRange { get; }
 }
@@ -290,7 +376,7 @@ public sealed class ReferenceDefinition
     ];
 
 
-    public static ReferenceDefinition Create(string name, string targetFileName, VersionDefinition versionDefinitions)
+    public static ReferenceDefinition Create(string locationPath, string name, string targetFileName, VersionDefinition versionDefinitions)
     {
         var targetFrameworkDefinitions = new List<TargetFrameworkDefinition>(
             Math.Max(versionDefinitions.Max.Count, versionDefinitions.Min.Count)
@@ -366,22 +452,29 @@ public sealed class ReferenceDefinition
 
         if (totalNonFallbacCount == 0)
         {
-            return new ReferenceDefinition(name, targetFileName, Array.Empty<TargetFrameworkDefinition>(), fallbackDefinition);
+            return new ReferenceDefinition(locationPath, name, targetFileName, Array.Empty<TargetFrameworkDefinition>(), fallbackDefinition);
         }
         else
         {
-            return new ReferenceDefinition(name, targetFileName, targetFrameworkDefinitions, fallbackDefinition);
+            return new ReferenceDefinition(locationPath, name, targetFileName, targetFrameworkDefinitions, fallbackDefinition);
         }
     }
 
-    private ReferenceDefinition(string name, string? targetFileName, IReadOnlyList<TargetFrameworkDefinition> targetFrameworkDefinitions, TargetFrameworkDefinition? targetFrameworkDefinitionFallback = null)
+    private ReferenceDefinition(
+        string locationPath,
+        string name,
+        string? targetFileName,
+        IReadOnlyList<TargetFrameworkDefinition> targetFrameworkDefinitions,
+        TargetFrameworkDefinition? targetFrameworkDefinitionFallback = null)
     {
+        LocationPath = locationPath;
         Name = name;
         TargetFileName = targetFileName ?? name;
         TargetFrameworkDefinitions = targetFrameworkDefinitions;
         TargetFrameworkDefinitionFallback = targetFrameworkDefinitionFallback;
     }
 
+    public string LocationPath { get; }
     public string Name { get; }
     public string TargetFileName { get; }
     public IReadOnlyList<TargetFrameworkDefinition> TargetFrameworkDefinitions { get; }

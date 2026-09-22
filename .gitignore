@@ -4,6 +4,8 @@
 **/obj
 
 src/**/*.targets
+src/**/*.props
+!src/Directory.Build.targets
 dist/
 _legacy/
 .prompts/task-contexts
