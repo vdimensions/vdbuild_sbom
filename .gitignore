@@ -5,6 +5,9 @@
 
 src/**/*.targets
 src/**/*.props
+!src/**/VDimensions.Sbom.*.props
+!src/**/VDimensions.Sbom.*.targets
+!src/Directory.Build.props
 !src/Directory.Build.targets
 dist/
 _legacy/

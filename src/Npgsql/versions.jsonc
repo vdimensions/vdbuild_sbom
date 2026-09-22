@@ -5,14 +5,14 @@
     "net5.0":         "8.0.9",
 
     "netcoreapp2.0":  "8.0.9",
-    "netcoreapp1.0":  "3.2.7",
+    "netcoreapp1.0":  "3.2.7", // vulnerable
 
     "netstandard2.0": "8.0.9",
-    "netstandard1.3": "3.2.7",
+    "netstandard1.3": "3.2.7", // vulnerable
 
     "net461":         "8.0.9",
     "net45":          "4.0.17",
-    // "net20":          "2.2.7", // vulnerable
+    "net20":          "2.2.7", // vulnerable
 
     "":               "10.0.2"
   },
@@ -26,12 +26,12 @@
     "netcoreapp3.0":  "4.1.13",
 
     "netstandard2.0": "4.0.14",
-    "netstandard1.3": "3.2.7",
+    "netstandard1.3": "3.2.7", // vulnerable
 
     "net462":         "5.0.18",
     "net461":         "4.1.13",
     "net45":          "4.0.14",
-    // "net20":          "2.2.7", // vulnerable
+    "net20":          "2.2.7", // vulnerable
 
     "":               "8.0.3"
   }

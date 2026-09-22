@@ -1,47 +1,47 @@
-name: Publish NuGet Packages to nuget.org
+# name: Publish NuGet Packages to nuget.org
 
-on:
-  workflow_dispatch:
+# on:
+#   workflow_dispatch:
 
-jobs:
-  release:
-    if: forgejo.ref_name == 'master'
-    runs-on: docker
-    steps:
-      - name: Download Packages Artifact
-        env:
-          TOKEN: ${{ secrets.ORG_REGISTRY_WRITE_TOKEN }}
-        run: |
-          HTTP_CODE=$(curl --fail -sL \
-            -H "Authorization: token ${TOKEN}" \
-            -o dist.${FORGEJO_SHA}.tar.gz \
-            "${FORGEJO_SERVER_URL}/api/packages/${FORGEJO_REPOSITORY_OWNER}/generic/${FORGEJO_REPOSITORY}/dist.${FORGEJO_SHA}.tar.gz")
+# jobs:
+#   release:
+#     if: forgejo.ref_name == 'master'
+#     runs-on: docker
+#     steps:
+#       - name: Download Packages Artifact
+#         env:
+#           TOKEN: ${{ secrets.ORG_REGISTRY_WRITE_TOKEN }}
+#         run: |
+#           HTTP_CODE=$(curl --fail -sL \
+#             -H "Authorization: token ${TOKEN}" \
+#             -o dist.${FORGEJO_SHA}.tar.gz \
+#             "${FORGEJO_SERVER_URL}/api/packages/${FORGEJO_REPOSITORY_OWNER}/generic/${FORGEJO_REPOSITORY}/dist.${FORGEJO_SHA}.tar.gz")
 
-          if [ "$HTTP_CODE" -ne 200 ]; then
-            echo "Error: Staged package bundle not found (HTTP $HTTP_CODE)."
-            echo "Error: Ensure the CI workflow successfully built and staged artifacts for commit ${FORGEJO_SHA} before triggering this publish job."
-            exit 1
-          fi
+#           if [ "$HTTP_CODE" -ne 200 ]; then
+#             echo "Error: Staged package bundle not found (HTTP $HTTP_CODE)."
+#             echo "Error: Ensure the CI workflow successfully built and staged artifacts for commit ${FORGEJO_SHA} before triggering this publish job."
+#             exit 1
+#           fi
 
-          mkdir -p ./dist && tar -xzf dist.${FORGEJO_SHA}.tar.gz -C ./dist
+#           mkdir -p ./dist && tar -xzf dist.${FORGEJO_SHA}.tar.gz -C ./dist
 
-          PACKAGE_COUNT=$(ls -1 ./dist/*.nupkg 2>/dev/null | wc -l)
-          if [ "$PACKAGE_COUNT" -eq 0 ]; then
-            echo "Error: No .nupkg files were found inside the downloaded archive."
-            exit 1
-          fi
+#           PACKAGE_COUNT=$(ls -1 ./dist/*.nupkg 2>/dev/null | wc -l)
+#           if [ "$PACKAGE_COUNT" -eq 0 ]; then
+#             echo "Error: No .nupkg files were found inside the downloaded archive."
+#             exit 1
+#           fi
 
-      - name: Setup .NET SDK
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '10.0.x'
+#       - name: Setup .NET SDK
+#         uses: actions/setup-dotnet@v4
+#         with:
+#           dotnet-version: '10.0.x'
 
-      - name: Push Package
-        env:
-          DOTNET_CLI_TELEMETRY_OPTOUT: true
-          NUGET_API_KEY: ${{ secrets.EXT_NUGETORG_WRITE_TOKEN }}
-        run: |
-          dotnet nuget push "dist/*.nupkg" \
-            --api-key ${NUGET_API_KEY} \
-            --source https://api.nuget.org/v3/index.json \
-            --skip-duplicate
+#       - name: Push Package
+#         env:
+#           DOTNET_CLI_TELEMETRY_OPTOUT: true
+#           NUGET_API_KEY: ${{ secrets.EXT_NUGETORG_WRITE_TOKEN }}
+#         run: |
+#           dotnet nuget push "dist/*.nupkg" \
+#             --api-key ${NUGET_API_KEY} \
+#             --source https://api.nuget.org/v3/index.json \
+#             --skip-duplicate

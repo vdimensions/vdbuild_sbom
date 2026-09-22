@@ -1,125 +1,125 @@
-name: Publish NuGet Packages to Forgejo
+# name: Publish NuGet Packages to Forgejo
 
-on:
-  push:
-    branches: 
-      - master
-      - preview
+# on:
+#   push:
+#     branches: 
+#       - master
+#       - preview
 
-env:
-  VERSION_PREFIX: 0.1
+# env:
+#   VERSION_PREFIX: 0.1
 
-jobs:
-  build:
-    runs-on: docker
+# jobs:
+#   build:
+#     runs-on: docker
 
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
+#     steps:
+#       - name: Checkout
+#         uses: actions/checkout@v4
 
-      - name: Setup .NET
-        uses: actions/setup-dotnet@v4
-        with:
-          dotnet-version: '10.0.x'
+#       - name: Setup .NET
+#         uses: actions/setup-dotnet@v4
+#         with:
+#           dotnet-version: '10.0.x'
 
-      - name: Compute Version
-        env:
-          RUN_NUMBER: "${{ forgejo.run_number }}"
-          REF_NAME: "${{ forgejo.ref_name }}"
-        run: |
-          if [[ "${REF_NAME}" == "master" ]]; then
-            echo "VERSION_SUFFIX=" >> $FORGEJO_ENV
-          else
-            SAFE_BRANCH_NAME=$(echo "${REF_NAME}" | tr '/' '.')
-            DATE=$(date +%Y-%m-%d)
-            echo "VERSION_SUFFIX=${SAFE_BRANCH_NAME}.${DATE}" >> $FORGEJO_ENV
-          fi
-          echo "${VERSION_PREFIX}.${RUN_NUMBER}${VERSION_SUFFIX:+-$VERSION_SUFFIX}"
+#       - name: Compute Version
+#         env:
+#           RUN_NUMBER: "${{ forgejo.run_number }}"
+#           REF_NAME: "${{ forgejo.ref_name }}"
+#         run: |
+#           if [[ "${REF_NAME}" == "master" ]]; then
+#             echo "VERSION_SUFFIX=" >> $FORGEJO_ENV
+#           else
+#             SAFE_BRANCH_NAME=$(echo "${REF_NAME}" | tr '/' '.')
+#             DATE=$(date +%Y-%m-%d)
+#             echo "VERSION_SUFFIX=${SAFE_BRANCH_NAME}.${DATE}" >> $FORGEJO_ENV
+#           fi
+#           echo "${VERSION_PREFIX}.${RUN_NUMBER}${VERSION_SUFFIX:+-$VERSION_SUFFIX}"
 
-      - name: Build Packages
-        env:
-          DOTNET_CLI_TELEMETRY_OPTOUT: true
-          FEED_URL: "${{ vars.LOCAL_NUGET_FEED_URL }}"
-          RUN_NUMBER: "${{ forgejo.run_number }}"
-        run: |
-          cat <<EOF > nuget.config
-          <?xml version="1.0" encoding="utf-8"?>
-          <configuration>
-            <packageSources>
-              <clear />
-              <add key="local" value="${FEED_URL}" protocolVersion="3" allowInsecureConnections="true" />
-            </packageSources>
-          </configuration>
-          EOF
+#       - name: Build Packages
+#         env:
+#           DOTNET_CLI_TELEMETRY_OPTOUT: true
+#           FEED_URL: "${{ vars.LOCAL_NUGET_FEED_URL }}"
+#           RUN_NUMBER: "${{ forgejo.run_number }}"
+#         run: |
+#           cat <<EOF > nuget.config
+#           <?xml version="1.0" encoding="utf-8"?>
+#           <configuration>
+#             <packageSources>
+#               <clear />
+#               <add key="local" value="${FEED_URL}" protocolVersion="3" allowInsecureConnections="true" />
+#             </packageSources>
+#           </configuration>
+#           EOF
 
-          chmod +x ./build.sh
-          ./build.sh "${VERSION_PREFIX}.${RUN_NUMBER}" "${VERSION_SUFFIX}"
+#           chmod +x ./build.sh
+#           ./build.sh "${VERSION_PREFIX}.${RUN_NUMBER}" "${VERSION_SUFFIX}"
 
-      - name: Push Packages (Forgejo Feed)
-        if: forgejo.ref_name != 'master'
-        env:
-          DOTNET_CLI_TELEMETRY_OPTOUT: true
-          FEED_URL: "${{ forgejo.server_url }}/api/packages/${{ forgejo.repository_owner}}/nuget"
-          FEED_USR: "${{ forgejo.actor }}"
-          FEED_PWD: "${{ secrets.ORG_REGISTRY_WRITE_TOKEN }}"
-        run: |
-          cat <<EOF > nuget.config
-          <?xml version="1.0" encoding="utf-8"?>
-          <configuration>
-            <packageSources>
-              <clear />
-              <add key="forgejo" value="${FEED_URL}" protocolVersion="2" allowInsecureConnections="true" />
-            </packageSources>
-            <packageSourceCredentials>
-              <forgejo>
-                <add key="Username" value="${FEED_USR}" />
-                <add key="ClearTextPassword" value="${FEED_PWD}" />
-              </forgejo>
-            </packageSourceCredentials>
-          </configuration>
-          EOF
+#       - name: Push Packages (Forgejo Feed)
+#         if: forgejo.ref_name != 'master'
+#         env:
+#           DOTNET_CLI_TELEMETRY_OPTOUT: true
+#           FEED_URL: "${{ forgejo.server_url }}/api/packages/${{ forgejo.repository_owner}}/nuget"
+#           FEED_USR: "${{ forgejo.actor }}"
+#           FEED_PWD: "${{ secrets.ORG_REGISTRY_WRITE_TOKEN }}"
+#         run: |
+#           cat <<EOF > nuget.config
+#           <?xml version="1.0" encoding="utf-8"?>
+#           <configuration>
+#             <packageSources>
+#               <clear />
+#               <add key="forgejo" value="${FEED_URL}" protocolVersion="2" allowInsecureConnections="true" />
+#             </packageSources>
+#             <packageSourceCredentials>
+#               <forgejo>
+#                 <add key="Username" value="${FEED_USR}" />
+#                 <add key="ClearTextPassword" value="${FEED_PWD}" />
+#               </forgejo>
+#             </packageSourceCredentials>
+#           </configuration>
+#           EOF
 
-          dotnet nuget push dist/*.nupkg --source "forgejo" --skip-duplicate
+#           dotnet nuget push dist/*.nupkg --source "forgejo" --skip-duplicate
 
-      - name: Push Packages (Hosted Feed)
-        if: forgejo.ref_name == 'master'
-        env:
-          DOTNET_CLI_TELEMETRY_OPTOUT: true
-          FEED_URL: "${{ vars.HOSTED_NUGET_FEED_URL }}"
-          FEED_USR: "${{ secrets.HOSTED_NUGET_FEED_USR }}"
-          FEED_PWD: "${{ secrets.HOSTED_NUGET_FEED_PWD }}"
-        run: |
-          cat <<EOF > nuget.config
-          <?xml version="1.0" encoding="utf-8"?>
-          <configuration>
-            <packageSources>
-              <clear />
-              <add key="hosted" value="${FEED_URL}" protocolVersion="3" allowInsecureConnections="true" />
-            </packageSources>
-            <packageSourceCredentials>
-              <hosted>
-                <add key="Username" value="${FEED_USR}" />
-                <add key="ClearTextPassword" value="${FEED_PWD}" />
-              </hosted>
-            </packageSourceCredentials>
-          </configuration>
-          EOF
+#       - name: Push Packages (Hosted Feed)
+#         if: forgejo.ref_name == 'master'
+#         env:
+#           DOTNET_CLI_TELEMETRY_OPTOUT: true
+#           FEED_URL: "${{ vars.HOSTED_NUGET_FEED_URL }}"
+#           FEED_USR: "${{ secrets.HOSTED_NUGET_FEED_USR }}"
+#           FEED_PWD: "${{ secrets.HOSTED_NUGET_FEED_PWD }}"
+#         run: |
+#           cat <<EOF > nuget.config
+#           <?xml version="1.0" encoding="utf-8"?>
+#           <configuration>
+#             <packageSources>
+#               <clear />
+#               <add key="hosted" value="${FEED_URL}" protocolVersion="3" allowInsecureConnections="true" />
+#             </packageSources>
+#             <packageSourceCredentials>
+#               <hosted>
+#                 <add key="Username" value="${FEED_USR}" />
+#                 <add key="ClearTextPassword" value="${FEED_PWD}" />
+#               </hosted>
+#             </packageSourceCredentials>
+#           </configuration>
+#           EOF
 
-          dotnet nuget push dist/*.nupkg --source "hosted" --skip-duplicate
+#           dotnet nuget push dist/*.nupkg --source "hosted" --skip-duplicate
 
-      - name: Upload Packages Artifact
-        if: forgejo.ref_name == 'master'
-        env:
-          TOKEN:      "${{ secrets.ORG_REGISTRY_WRITE_TOKEN }}"
-          UPLOAD_URL: "${{ forgejo.server_url }}/api/packages/${{ forgejo.repository_owner }}/generic/${{ forgejo.repository }}"
-        run: |
-          tar -czf dist.${FORGEJO_SHA}.tar.gz -C ./dist .
-          HTTP_CODE=$(curl --fail -X PUT \
-            -H "Authorization: token ${TOKEN}" \
-            --upload-file dist.${FORGEJO_SHA}.tar.gz \
-            "${UPLOAD_URL}/dist.${FORGEJO_SHA}.tar.gz")
+#       - name: Upload Packages Artifact
+#         if: forgejo.ref_name == 'master'
+#         env:
+#           TOKEN:      "${{ secrets.ORG_REGISTRY_WRITE_TOKEN }}"
+#           UPLOAD_URL: "${{ forgejo.server_url }}/api/packages/${{ forgejo.repository_owner }}/generic/${{ forgejo.repository }}"
+#         run: |
+#           tar -czf dist.${FORGEJO_SHA}.tar.gz -C ./dist .
+#           HTTP_CODE=$(curl --fail -X PUT \
+#             -H "Authorization: token ${TOKEN}" \
+#             --upload-file dist.${FORGEJO_SHA}.tar.gz \
+#             "${UPLOAD_URL}/dist.${FORGEJO_SHA}.tar.gz")
 
-          if [ "$HTTP_CODE" -ne 200 ]; then
-            echo "Error: Failed to upload build artifact dist.${FORGEJO_SHA}.tar.gz."
-            exit 1
-          fi
+#           if [ "$HTTP_CODE" -ne 200 ]; then
+#             echo "Error: Failed to upload build artifact dist.${FORGEJO_SHA}.tar.gz."
+#             exit 1
+#           fi
