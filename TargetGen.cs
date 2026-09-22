@@ -135,7 +135,7 @@ static void WriteReferenceDefinition(Options options, ReferenceDefinition refere
             //     }
             // );
             WriteToFile(
-                Path.Combine(dirPath, $"{referenceDefinition.TargetFileName}.targets"),
+                Path.Combine(dirPath, $"{referenceDefinition.TargetFileName}.props"),
                 (writer) =>
                 {
                     WriteTargetFile(options, referenceDefinition, targetFrameworkDefinition, "Include", writer);
@@ -154,7 +154,7 @@ static void WriteReferenceDefinition(Options options, ReferenceDefinition refere
         if (!isTargetRemoved)
         {
             WriteToFile(
-                Path.Combine(dirPath, $"{referenceDefinition.TargetFileName}.targets"),
+                Path.Combine(dirPath, $"{referenceDefinition.TargetFileName}.props"),
                 (writer) =>
                 {
                     WriteTargetFile(options, referenceDefinition, referenceDefinition.TargetFrameworkDefinitionFallback, "Include", writer);
@@ -244,6 +244,7 @@ static void WritePackageVersionItemGroup(ReferenceDefinition referenceDefinition
                 writer.WriteLine("{0}<PackageVersion {1}=\"{2}\" Version=\"{3}\" Condition=\" '$(OutputType)' != 'Library' \" />", innerIndentStr, instruction, referenceDefinition.Name, targetFrameworkDefinition.VersionRange.MaxVersion);
                 writer.WriteLine("{0}<PackageVersion {1}=\"{2}\" Version=\"{3}\" Condition=\" '$(OutputType)' == 'Library' \" />", innerIndentStr, instruction, referenceDefinition.Name, targetFrameworkDefinition.VersionRange.MinVersion);
             }
+            writer.WriteLine("{0}<PackageReference {1}=\"{2}\" />", innerIndentStr, instruction, referenceDefinition.Name);
             writer.WriteLine("{0}</ItemGroup>", indentStr);
         }
         // else
@@ -270,12 +271,12 @@ static void WritePackageReferenceItemGroup(ReferenceDefinition referenceDefiniti
             writer.WriteLine("{0}<ItemGroup Condition=\" '$(ManagePackageVersionsCentrally)' != 'true' \">", indentStr);
             if (StringComparer.Ordinal.Equals(targetFrameworkDefinition.VersionRange.MaxVersion, targetFrameworkDefinition.VersionRange.MinVersion))
             {
-                writer.WriteLine("{0}<PackageReference {1}=\"{2}\" Version=\"{3}\" />", innnerIndentStr, instruction, referenceDefinition.Name, targetFrameworkDefinition.VersionRange.MaxVersion);
+                writer.WriteLine("{0}<PackageReference {1}=\"{2}\" Version=\"{3}\" IncludeAssets=\"all\" />", innnerIndentStr, instruction, referenceDefinition.Name, targetFrameworkDefinition.VersionRange.MaxVersion);
             }
             else
             {
-                writer.WriteLine("{0}<PackageReference {1}=\"{2}\" Version=\"{3}\" Condition=\" '$(OutputType)' != 'Library' \" />", innnerIndentStr, instruction, referenceDefinition.Name, targetFrameworkDefinition.VersionRange.MaxVersion);
-                writer.WriteLine("{0}<PackageReference {1}=\"{2}\" Version=\"{3}\" Condition=\" '$(OutputType)' == 'Library' \" />", innnerIndentStr, instruction, referenceDefinition.Name, targetFrameworkDefinition.VersionRange.MinVersion);
+                writer.WriteLine("{0}<PackageReference {1}=\"{2}\" Version=\"{3}\" Condition=\" '$(OutputType)' != 'Library' \" IncludeAssets=\"all\" />", innnerIndentStr, instruction, referenceDefinition.Name, targetFrameworkDefinition.VersionRange.MaxVersion);
+                writer.WriteLine("{0}<PackageReference {1}=\"{2}\" Version=\"{3}\" Condition=\" '$(OutputType)' == 'Library' \" IncludeAssets=\"all\" />", innnerIndentStr, instruction, referenceDefinition.Name, targetFrameworkDefinition.VersionRange.MinVersion);
             }
             writer.WriteLine("{0}</ItemGroup>", indentStr);
         }
@@ -289,7 +290,7 @@ static void WritePackageReferenceItemGroup(ReferenceDefinition referenceDefiniti
     else
     {
         writer.WriteLine("{0}<ItemGroup Condition=\" '$(ManagePackageVersionsCentrally)' != 'true' \">", indentStr);
-        writer.WriteLine("{0}<PackageReference {1}=\"{2}\" />", innnerIndentStr, instruction, referenceDefinition.Name);
+        writer.WriteLine("{0}<PackageReference {1}=\"{2}\" IncludeAssets=\"all\" />", innnerIndentStr, instruction, referenceDefinition.Name);
         writer.WriteLine("{0}</ItemGroup>", indentStr);
     }
 }
