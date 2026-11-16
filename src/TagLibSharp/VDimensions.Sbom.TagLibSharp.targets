@@ -2,112 +2,112 @@
   <Choose>
     <When Condition=" '$(TargetFramework)' == 'net10.0' ">
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
-        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
-        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
     </When>
     <When Condition=" '$(TargetFramework)' == 'net9.0' ">
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
-        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
-        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
     </When>
     <When Condition=" '$(TargetFramework)' == 'net8.0' ">
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
-        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
-        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
     </When>
     <When Condition=" '$(TargetFramework)' == 'net7.0' ">
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
-        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
-        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
     </When>
     <When Condition=" '$(TargetFramework)' == 'net6.0' ">
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
-        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
-        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
     </When>
     <When Condition=" '$(TargetFramework)' == 'net5.0' ">
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
-        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
-        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
     </When>
     <When Condition=" '$(TargetFramework)' == 'netcoreapp3.1' ">
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
-        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
-        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
     </When>
     <When Condition=" '$(TargetFramework)' == 'netcoreapp3.0' ">
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
-        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
-        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
     </When>
     <When Condition=" '$(TargetFramework)' == 'netcoreapp2.2' ">
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
-        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
-        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
     </When>
     <When Condition=" '$(TargetFramework)' == 'netcoreapp2.1' ">
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
-        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
-        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
     </When>
     <When Condition=" '$(TargetFramework)' == 'netcoreapp2.0' ">
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
-        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
-        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
     </When>
     <When Condition=" '$(TargetFramework)' == 'netcoreapp1.1' ">
@@ -128,22 +128,22 @@
     </When>
     <When Condition=" '$(TargetFramework)' == 'netstandard2.1' ">
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
-        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
-        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
     </When>
     <When Condition=" '$(TargetFramework)' == 'netstandard2.0' ">
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
-        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
-        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
     </When>
     <When Condition=" '$(TargetFramework)' == 'netstandard1.6' ">
@@ -204,72 +204,72 @@
     </When>
     <When Condition=" '$(TargetFramework)' == 'net481' ">
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
-        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
-        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
     </When>
     <When Condition=" '$(TargetFramework)' == 'net48' ">
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
-        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
-        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
     </When>
     <When Condition=" '$(TargetFramework)' == 'net472' ">
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
-        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
-        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
     </When>
     <When Condition=" '$(TargetFramework)' == 'net471' ">
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
-        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
-        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
     </When>
     <When Condition=" '$(TargetFramework)' == 'net47' ">
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
-        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
-        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
     </When>
     <When Condition=" '$(TargetFramework)' == 'net463' ">
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
-        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
-        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
     </When>
     <When Condition=" '$(TargetFramework)' == 'net462' ">
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
-        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
-        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
     </When>
     <When Condition=" '$(TargetFramework)' == 'net461' ">
@@ -346,12 +346,12 @@
     </When>
     <Otherwise>
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
-        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageVersion Include="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageVersion Include="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
-        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageReference Update="TagLibSharp" Version="2.3.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageReference Update="TagLibSharp" Version="2.2.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
     </Otherwise>
   </Choose>

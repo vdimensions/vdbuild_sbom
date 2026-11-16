@@ -1,5 +1,5 @@
 ﻿<Project>
-  <Import Project="src/Newtonsoft.Json/VDimensions.Sbom.Newtonsoft.Json.targets" />
+  <Import Project="src/Microsoft.SourceLink.GitWeb/VDimensions.Sbom.Microsoft.SourceLink.GitWeb.targets" />
   <Import Project="src/HtmlAgilityPack/VDimensions.Sbom.HtmlAgilityPack.targets" />
   <Import Project="src/JetBrains.Annotations/VDimensions.Sbom.JetBrains.Annotations.targets" />
   <Import Project="src/Kajabity.Tools.Java/VDimensions.Sbom.Kajabity.Tools.Java.targets" />
@@ -7,17 +7,18 @@
   <Import Project="src/log4net/VDimensions.Sbom.log4net.targets" />
   <Import Project="src/Markdig/VDimensions.Sbom.Markdig.targets" />
   <Import Project="src/Microsoft.AspNetCore.OpenApi/VDimensions.Sbom.Microsoft.AspNetCore.OpenApi.targets" />
+  <Import Project="src/Microsoft.NET.Tests.Sdk/VDimensions.Sbom.Microsoft.NET.Tests.Sdk.targets" />
   <Import Project="src/Microsoft.SourceLink.BitBucket.Git/VDimensions.Sbom.Microsoft.SourceLink.BitBucket.Git.targets" />
   <Import Project="src/Microsoft.SourceLink.Common/VDimensions.Sbom.Microsoft.SourceLink.Common.targets" />
   <Import Project="src/Microsoft.SourceLink.Gitea/VDimensions.Sbom.Microsoft.SourceLink.Gitea.targets" />
   <Import Project="src/Microsoft.SourceLink.Gitee/VDimensions.Sbom.Microsoft.SourceLink.Gitee.targets" />
   <Import Project="src/Microsoft.SourceLink.GitHub/VDimensions.Sbom.Microsoft.SourceLink.GitHub.targets" />
   <Import Project="src/Microsoft.SourceLink.GitLab/VDimensions.Sbom.Microsoft.SourceLink.GitLab.targets" />
-  <Import Project="src/Microsoft.SourceLink.GitWeb/VDimensions.Sbom.Microsoft.SourceLink.GitWeb.targets" />
   <Import Project="src/Microsoft.SourceLink.Tools/VDimensions.Sbom.Microsoft.SourceLink.Tools.targets" />
+  <Import Project="src/Newtonsoft.Json/VDimensions.Sbom.Newtonsoft.Json.targets" />
   <Import Project="src/Npgsql/VDimensions.Sbom.Npgsql.targets" />
-  <Import Project="src/Microsoft.NET.Tests.Sdk/VDimensions.Sbom.Microsoft.NET.Tests.Sdk.targets" />
   <Import Project="src/NUnit/VDimensions.Sbom.NUnit.targets" />
+  <Import Project="src/NUnit/VDimensions.Sbom.NUnit.patch.targets" />
   <Import Project="src/NUnit3TestAdapter/VDimensions.Sbom.NUnit3TestAdapter.targets" />
   <Import Project="src/System.Collections.Immutable/VDimensions.Sbom.System.Collections.Immutable.targets" />
   <Import Project="src/System.Net.Http/VDimensions.Sbom.System.Net.Http.targets" />
@@ -32,6 +33,7 @@
   <Import Project="src/VDimensions.Build.Defaults/VDimensions.Sbom.VDimensions.Build.Defaults.targets" />
   <Import Project="src/VDimensions.Build.Multitargeting/VDimensions.Sbom.VDimensions.Build.Multitargeting.targets" />
   <Import Project="src/VDimensions.Build.Packaging/VDimensions.Sbom.VDimensions.Build.Packaging.targets" />
+  <Import Project="src/VDimensions.Build.Packaging.Defaults/VDimensions.Sbom.VDimensions.Build.Packaging.Defaults.targets" />
   <Import Project="src/VDimensions.Build.Packaging.TargetInclusion/VDimensions.Sbom.VDimensions.Build.Packaging.TargetInclusion.targets" />
   <Import Project="src/VDimensions.Build.Versioning/VDimensions.Sbom.VDimensions.Build.Versioning.targets" />
   <Import Project="src/YamlDotNet/VDimensions.Sbom.YamlDotNet.targets" />

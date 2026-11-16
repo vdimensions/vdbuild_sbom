@@ -167,6 +167,12 @@ static void WriteReferenceDefinition(Options options, ReferenceDefinition refere
             }
         );
         targets.Add(targetFile);
+        
+        var patchTargetFile = Path.Combine(outputFolder, $"{referenceDefinition.TargetFileName}.patch.targets");
+        if (File.Exists(patchTargetFile))
+        {
+            targets.Add(patchTargetFile);
+        }
     }
 
     if (options.EmitProjectFiles)
@@ -296,8 +302,8 @@ static void WritePackageVersionItemGroup(Options options, ReferenceDefinition re
             }
             else
             {
-                writer.WriteLine("{0}<PackageVersion Include=\"{1}\" Version=\"{2}\" Condition=\" '$(OutputType)' != 'Library' \" />", innerIndentStr, referenceDefinition.Name, targetFrameworkDefinition.VersionRange.MaxVersion);
-                writer.WriteLine("{0}<PackageVersion Include=\"{1}\" Version=\"{2}\" Condition=\" '$(OutputType)' == 'Library' \" />", innerIndentStr, referenceDefinition.Name, targetFrameworkDefinition.VersionRange.MinVersion);
+                writer.WriteLine("{0}<PackageVersion Include=\"{1}\" Version=\"{2}\" Condition=\" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' \" />", innerIndentStr, referenceDefinition.Name, targetFrameworkDefinition.VersionRange.MaxVersion);
+                writer.WriteLine("{0}<PackageVersion Include=\"{1}\" Version=\"{2}\" Condition=\" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' \" />", innerIndentStr, referenceDefinition.Name, targetFrameworkDefinition.VersionRange.MinVersion);
             }
             writer.WriteLine("{0}</ItemGroup>", indentStr);
         }
@@ -330,8 +336,8 @@ static void WritePackageReferenceItemGroup(Options options, ReferenceDefinition 
             }
             else
             {
-                writer.WriteLine("{0}<PackageReference Update=\"{1}\" Version=\"{2}\" Condition=\" '$(OutputType)' != 'Library' \" />", innnerIndentStr, referenceDefinition.Name, targetFrameworkDefinition.VersionRange.MaxVersion);
-                writer.WriteLine("{0}<PackageReference Update=\"{1}\" Version=\"{2}\" Condition=\" '$(OutputType)' == 'Library' \" />", innnerIndentStr, referenceDefinition.Name, targetFrameworkDefinition.VersionRange.MinVersion);
+                writer.WriteLine("{0}<PackageReference Update=\"{1}\" Version=\"{2}\" Condition=\" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' \" />", innnerIndentStr, referenceDefinition.Name, targetFrameworkDefinition.VersionRange.MaxVersion);
+                writer.WriteLine("{0}<PackageReference Update=\"{1}\" Version=\"{2}\" Condition=\" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' \" />", innnerIndentStr, referenceDefinition.Name, targetFrameworkDefinition.VersionRange.MinVersion);
             }
             writer.WriteLine("{0}</ItemGroup>", indentStr);
         }

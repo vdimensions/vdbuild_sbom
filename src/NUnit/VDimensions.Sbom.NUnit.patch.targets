@@ -1,0 +1,9 @@
+<Project>
+  <Target Name="AliasNUnitSystemLinq" BeforeTargets="FindReferenceAssembliesForReferences;ResolveReferences" Condition="'$(TargetFramework)' == 'net20'">
+    <ItemGroup>
+      <ReferencePath Condition="'%(FileName)' == 'NUnit.System.Linq'">
+        <Aliases>NUnitLinq</Aliases>
+      </ReferencePath>
+    </ItemGroup>
+  </Target>
+</Project>

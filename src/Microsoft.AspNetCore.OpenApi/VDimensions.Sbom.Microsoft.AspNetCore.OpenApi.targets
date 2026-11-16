@@ -2,42 +2,42 @@
   <Choose>
     <When Condition=" '$(TargetFramework)' == 'net10.0' ">
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
-        <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.12" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.8" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.12" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="10.0.8" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
-        <PackageReference Update="Microsoft.AspNetCore.OpenApi" Version="10.0.12" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageReference Update="Microsoft.AspNetCore.OpenApi" Version="10.0.8" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageReference Update="Microsoft.AspNetCore.OpenApi" Version="10.0.12" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageReference Update="Microsoft.AspNetCore.OpenApi" Version="10.0.8" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
     </When>
     <When Condition=" '$(TargetFramework)' == 'net9.0' ">
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
-        <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="9.0.20" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="9.0.16" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="9.0.20" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="9.0.16" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
-        <PackageReference Update="Microsoft.AspNetCore.OpenApi" Version="9.0.20" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageReference Update="Microsoft.AspNetCore.OpenApi" Version="9.0.16" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageReference Update="Microsoft.AspNetCore.OpenApi" Version="9.0.20" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageReference Update="Microsoft.AspNetCore.OpenApi" Version="9.0.16" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
     </When>
     <When Condition=" '$(TargetFramework)' == 'net8.0' ">
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
-        <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="8.0.31" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="8.0.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="8.0.31" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="8.0.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
-        <PackageReference Update="Microsoft.AspNetCore.OpenApi" Version="8.0.31" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageReference Update="Microsoft.AspNetCore.OpenApi" Version="8.0.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageReference Update="Microsoft.AspNetCore.OpenApi" Version="8.0.31" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageReference Update="Microsoft.AspNetCore.OpenApi" Version="8.0.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
     </When>
     <When Condition=" '$(TargetFramework)' == 'net7.0' ">
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
-        <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="7.0.20" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="7.0.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="7.0.20" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageVersion Include="Microsoft.AspNetCore.OpenApi" Version="7.0.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
-        <PackageReference Update="Microsoft.AspNetCore.OpenApi" Version="7.0.20" Condition=" '$(OutputType)' != 'Library' " />
-        <PackageReference Update="Microsoft.AspNetCore.OpenApi" Version="7.0.0" Condition=" '$(OutputType)' == 'Library' " />
+        <PackageReference Update="Microsoft.AspNetCore.OpenApi" Version="7.0.20" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageReference Update="Microsoft.AspNetCore.OpenApi" Version="7.0.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
       </ItemGroup>
     </When>
     <When Condition=" '$(TargetFramework)' == 'net6.0' ">

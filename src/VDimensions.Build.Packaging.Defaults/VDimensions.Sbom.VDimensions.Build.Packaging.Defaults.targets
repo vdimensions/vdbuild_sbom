@@ -1,0 +1,8 @@
+﻿<Project>
+  <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
+    <PackageVersion Include="VDimensions.Build.Packaging.Defaults" Version="1.2.4" />
+  </ItemGroup>
+  <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
+    <PackageReference Update="VDimensions.Build.Packaging.Defaults" Version="1.2.4" />
+  </ItemGroup>
+</Project>
