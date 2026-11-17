@@ -1,5 +1,6 @@
 ﻿<Project>
   <Import Project="src/Microsoft.SourceLink.GitWeb/VDimensions.Sbom.Microsoft.SourceLink.GitWeb.targets" />
+  <Import Project="src/coverlet.collector/VDimensions.Sbom.coverlet.collector.targets" />
   <Import Project="src/HtmlAgilityPack/VDimensions.Sbom.HtmlAgilityPack.targets" />
   <Import Project="src/JetBrains.Annotations/VDimensions.Sbom.JetBrains.Annotations.targets" />
   <Import Project="src/Kajabity.Tools.Java/VDimensions.Sbom.Kajabity.Tools.Java.targets" />
@@ -17,8 +18,8 @@
   <Import Project="src/Microsoft.SourceLink.Tools/VDimensions.Sbom.Microsoft.SourceLink.Tools.targets" />
   <Import Project="src/Newtonsoft.Json/VDimensions.Sbom.Newtonsoft.Json.targets" />
   <Import Project="src/Npgsql/VDimensions.Sbom.Npgsql.targets" />
-  <Import Project="src/NUnit/VDimensions.Sbom.NUnit.targets" />
-  <Import Project="src/NUnit/VDimensions.Sbom.NUnit.patch.targets" />
+  <Import Project="src/NUnit/VDimensions.Sbom.NUnit.override.targets" />
+  <Import Project="src/NUnit.Analyzers/VDimensions.Sbom.NUnit.Analyzers.targets" />
   <Import Project="src/NUnit3TestAdapter/VDimensions.Sbom.NUnit3TestAdapter.targets" />
   <Import Project="src/System.Collections.Immutable/VDimensions.Sbom.System.Collections.Immutable.targets" />
   <Import Project="src/System.Net.Http/VDimensions.Sbom.System.Net.Http.targets" />

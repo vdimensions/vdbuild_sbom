@@ -1,0 +1,8 @@
+﻿<Project>
+  <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
+    <PackageVersion Include="NUnit.Analyzers" Version="4.15.0" />
+  </ItemGroup>
+  <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
+    <PackageReference Update="NUnit.Analyzers" Version="4.15.0" />
+  </ItemGroup>
+</Project>

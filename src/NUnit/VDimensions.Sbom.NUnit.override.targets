@@ -1,4 +1,5 @@
 <Project>
+  <Import Project="./VDimensions.Sbom.NUnit.targets" />
   <Target Name="AliasNUnitSystemLinq" BeforeTargets="FindReferenceAssembliesForReferences;ResolveReferences" Condition="'$(TargetFramework)' == 'net20'">
     <ItemGroup>
       <ReferencePath Condition="'%(FileName)' == 'NUnit.System.Linq'">

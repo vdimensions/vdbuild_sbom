@@ -159,19 +159,21 @@ static void WriteReferenceDefinition(Options options, ReferenceDefinition refere
     if (options.EmitTargetFiles)
     {
         var targetFile = Path.Combine(outputFolder, $"{referenceDefinition.TargetFileName}.targets");
-        WriteToFile(
-            targetFile,
-            (writer) =>
-            {
-                WriteTargetFile(options, referenceDefinition, writer);
-            }
-        );
-        targets.Add(targetFile);
-        
-        var patchTargetFile = Path.Combine(outputFolder, $"{referenceDefinition.TargetFileName}.patch.targets");
-        if (File.Exists(patchTargetFile))
+            WriteToFile(
+                targetFile,
+                (writer) =>
+                {
+                    WriteTargetFile(options, referenceDefinition, writer);
+                }
+            );
+        var overrideTargetFile = Path.Combine(outputFolder, $"{referenceDefinition.TargetFileName}.override.targets");
+        if (File.Exists(overrideTargetFile))
         {
-            targets.Add(patchTargetFile);
+            targets.Add(overrideTargetFile);
+        }
+        else
+        {
+            targets.Add(targetFile);
         }
     }
 
