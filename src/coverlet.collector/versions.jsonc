@@ -5,13 +5,13 @@
         "net5.0":           "10.0.1",
 
         "netcoreapp2.0":    "10.0.1",
-        "netcoreapp1.0":    "6.0.0",
+        "netcoreapp1.0":    "3.2.0",
 
         "netstandard2.0":   "10.0.1",
-        "netstandard1.0":   "6.0.0",
+        "netstandard1.0":   "3.2.0",
 
         "net461":           "10.0.1",
-        "net45":            "6.0.0",
+        "net45":            "3.2.0",
         "net40":            null,
         "net35":            null,
         "net20":            null,
