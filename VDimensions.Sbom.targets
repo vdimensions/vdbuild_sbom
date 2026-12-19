@@ -15,16 +15,22 @@
   <Import Project="src/Microsoft.SourceLink.GitHub/VDimensions.Sbom.Microsoft.SourceLink.GitHub.targets" />
   <Import Project="src/Microsoft.SourceLink.GitLab/VDimensions.Sbom.Microsoft.SourceLink.GitLab.targets" />
   <Import Project="src/Microsoft.SourceLink.Tools/VDimensions.Sbom.Microsoft.SourceLink.Tools.targets" />
+  <Import Project="src/NetLegacySupport.Tuple/VDimensions.Sbom.NetLegacySupport.Tuple.targets" />
   <Import Project="src/Newtonsoft.Json/VDimensions.Sbom.Newtonsoft.Json.targets" />
   <Import Project="src/Npgsql/VDimensions.Sbom.Npgsql.targets" />
   <Import Project="src/NUnit/VDimensions.Sbom.NUnit.override.targets" />
   <Import Project="src/NUnit.Analyzers/VDimensions.Sbom.NUnit.Analyzers.targets" />
   <Import Project="src/NUnit3TestAdapter/VDimensions.Sbom.NUnit3TestAdapter.targets" />
+  <Import Project="src/Portable.ConcurrentDictionary/VDimensions.Sbom.Portable.ConcurrentDictionary.targets" />
   <Import Project="src/System.Collections.Immutable/VDimensions.Sbom.System.Collections.Immutable.targets" />
+  <Import Project="src/System.Diagnostics.TraceSource/VDimensions.Sbom.System.Diagnostics.TraceSource.targets" />
   <Import Project="src/System.Net.Http/VDimensions.Sbom.System.Net.Http.targets" />
   <Import Project="src/System.Numerics.Vectors/VDimensions.Sbom.System.Numerics.Vectors.targets" />
+  <Import Project="src/System.Resources.ResourceManager/VDimensions.Sbom.System.Resources.ResourceManager.targets" />
+  <Import Project="src/System.Runtime.Serialization.Primitives/VDimensions.Sbom.System.Runtime.Serialization.Primitives.targets" />
   <Import Project="src/System.Text.RegularExpressions/VDimensions.Sbom.System.Text.RegularExpressions.targets" />
   <Import Project="src/System.Threading.Tasks.Unofficial/VDimensions.Sbom.System.Threading.Tasks.Unofficial.targets" />
+  <Import Project="src/System.Threading.Thread/VDimensions.Sbom.System.Threading.Thread.targets" />
   <Import Project="src/System.Xml.XDocument/VDimensions.Sbom.System.Xml.XDocument.targets" />
   <Import Project="src/System.Xml.XmlDocument/VDimensions.Sbom.System.Xml.XmlDocument.targets" />
   <Import Project="src/System.Xml.XmlSerializer/VDimensions.Sbom.System.Xml.XmlSerializer.targets" />
@@ -36,5 +42,6 @@
   <Import Project="src/VDimensions.Build.Packaging.Defaults/VDimensions.Sbom.VDimensions.Build.Packaging.Defaults.targets" />
   <Import Project="src/VDimensions.Build.Packaging.TargetInclusion/VDimensions.Sbom.VDimensions.Build.Packaging.TargetInclusion.targets" />
   <Import Project="src/VDimensions.Build.Versioning/VDimensions.Sbom.VDimensions.Build.Versioning.targets" />
+  <Import Project="src/VDimensions.Shims.NETStandard/VDimensions.Sbom.VDimensions.Shims.NETStandard.targets" />
   <Import Project="src/YamlDotNet/VDimensions.Sbom.YamlDotNet.targets" />
 </Project>

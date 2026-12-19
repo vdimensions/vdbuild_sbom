@@ -1,24 +1,14 @@
 {
   "max": {
-    "net5.0": "4.3.0",
+    "netstandard2.0":   null,
+    "netstandard1.3":   "4.3.0",
 
-    "netcoreapp1.0": "4.3.0",
-
-    "netstandard1.3": "4.3.0",
-
-    "net46": "4.3.0",
-
-    "": "4.3.0"
+    "":                 null
   },
   "min": {
-    "net5.0": "4.0.1",
+    "netstandard2.0":   null,
+    "netstandard1.3":   "4.3.0",  // used to be "4.0.1", but it causes downgrade warnings
 
-    "netcoreapp1.0": "4.0.1",
-
-    "netstandard1.3": "4.0.1",
-
-    "net46": "4.0.0",
-
-    "": "4.0.0"
+    "":                 null
   }
 }
