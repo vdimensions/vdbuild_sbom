@@ -1,5 +1,6 @@
 ﻿<Project>
   <Import Project="src/Microsoft.SourceLink.GitWeb/VDimensions.Sbom.Microsoft.SourceLink.GitWeb.targets" />
+  <Import Project="src/System.Threading.Tasks.Unofficial/VDimensions.Sbom.System.Threading.Tasks.Unofficial.targets" />
   <Import Project="src/coverlet.collector/VDimensions.Sbom.coverlet.collector.targets" />
   <Import Project="src/HtmlAgilityPack/VDimensions.Sbom.HtmlAgilityPack.targets" />
   <Import Project="src/JetBrains.Annotations/VDimensions.Sbom.JetBrains.Annotations.targets" />
@@ -23,13 +24,13 @@
   <Import Project="src/NUnit3TestAdapter/VDimensions.Sbom.NUnit3TestAdapter.targets" />
   <Import Project="src/Portable.ConcurrentDictionary/VDimensions.Sbom.Portable.ConcurrentDictionary.targets" />
   <Import Project="src/System.Collections.Immutable/VDimensions.Sbom.System.Collections.Immutable.targets" />
+  <Import Project="src/System.Configuration.ConfigurationManager/VDimensions.Sbom.System.Configuration.ConfigurationManager.targets" />
   <Import Project="src/System.Diagnostics.TraceSource/VDimensions.Sbom.System.Diagnostics.TraceSource.targets" />
   <Import Project="src/System.Net.Http/VDimensions.Sbom.System.Net.Http.targets" />
   <Import Project="src/System.Numerics.Vectors/VDimensions.Sbom.System.Numerics.Vectors.targets" />
   <Import Project="src/System.Resources.ResourceManager/VDimensions.Sbom.System.Resources.ResourceManager.targets" />
   <Import Project="src/System.Runtime.Serialization.Primitives/VDimensions.Sbom.System.Runtime.Serialization.Primitives.targets" />
   <Import Project="src/System.Text.RegularExpressions/VDimensions.Sbom.System.Text.RegularExpressions.targets" />
-  <Import Project="src/System.Threading.Tasks.Unofficial/VDimensions.Sbom.System.Threading.Tasks.Unofficial.targets" />
   <Import Project="src/System.Threading.Thread/VDimensions.Sbom.System.Threading.Thread.targets" />
   <Import Project="src/System.Xml.XDocument/VDimensions.Sbom.System.Xml.XDocument.targets" />
   <Import Project="src/System.Xml.XmlDocument/VDimensions.Sbom.System.Xml.XmlDocument.targets" />

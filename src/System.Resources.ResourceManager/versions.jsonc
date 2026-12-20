@@ -1,7 +1,7 @@
 {
     "max": {
         "netstandard1.6":   null,
-        "netstandard1.0":   "4.3.0",
+        "netstandard1.5":   "4.3.0",
 
         "":                 null
     },

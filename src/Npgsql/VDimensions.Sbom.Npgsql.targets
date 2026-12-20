@@ -348,15 +348,5 @@
         <PackageReference Update="Npgsql" Version="2.2.7" />
       </ItemGroup>
     </When>
-    <Otherwise>
-      <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
-        <PackageVersion Include="Npgsql" Version="10.0.2" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
-        <PackageVersion Include="Npgsql" Version="8.0.3" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
-      </ItemGroup>
-      <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
-        <PackageReference Update="Npgsql" Version="10.0.2" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
-        <PackageReference Update="Npgsql" Version="8.0.3" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
-      </ItemGroup>
-    </Otherwise>
   </Choose>
 </Project>

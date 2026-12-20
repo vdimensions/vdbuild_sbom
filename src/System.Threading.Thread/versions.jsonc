@@ -1,9 +1,9 @@
 {
     "max": {
         "netstandard2.0":   null,
-        "netstandard1.3":   "4.3.0",
+        "netstandard1.6":   "4.3.0",
 
-        // "net46":            "4.3.0",  provided by .NET installation
+        // "net481":           "4.3.0",  provided by .NET installation
 
         "":                 null
     },

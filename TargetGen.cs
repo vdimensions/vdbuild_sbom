@@ -421,7 +421,7 @@ public sealed class ReferenceDefinition
     private static readonly string[][] DotnetVersionGroups =
     [
         [
-            "net10.0", "net9.0", "net8.0", "net7.0", "net6.0", "net5.0"
+            /*"net11.0", */"net10.0", "net9.0", "net8.0", "net7.0", "net6.0", "net5.0"
         ],
         [
             "netcoreapp3.1", "netcoreapp3.0",
@@ -459,36 +459,41 @@ public sealed class ReferenceDefinition
             {
                 continue;
             }
-            for (int i = 0, c = versionGroup.Length; i < c; i++)
-            {
-                string? minVersion, maxVersion;
-                var tfm = versionGroup[i];
-                if (!versionDefinitions.Min.TryGetValue(tfm, out minVersion))
-                {
-                    for (var j = i + 1; j < c; j++)
-                    {
-                        if (versionDefinitions.Min.TryGetValue(versionGroup[j], out minVersion))
-                        {
-                            break;
-                        }
-                    }
-                }
-                if (!versionDefinitions.Max.TryGetValue(tfm, out maxVersion))
-                {
-                    for (var j = i + 1; j < c; j++)
-                    {
-                        if (versionDefinitions.Max.TryGetValue(versionGroup[j], out maxVersion))
-                        {
-                            break;
-                        }
-                    }
-                    if (string.IsNullOrEmpty(maxVersion))
-                    {
-                        maxVersion = minVersion;
-                    }
-                }
 
-                if (string.IsNullOrEmpty(minVersion) || string.IsNullOrEmpty(maxVersion))
+            var c = versionGroup.Length;
+            string[] minVersions = new string[c], maxVersions = new string[c];
+            string? lastMinVersion = null, lastMaxVersion = null;
+            for (var i = c - 1; i >= 0; i--)
+            {
+                if (versionDefinitions.Min.TryGetValue(versionGroup[i], out var minVersion))
+                {
+                    minVersions[i] = lastMinVersion = string.IsNullOrEmpty(minVersion) ? null : minVersion;
+                }
+                else
+                {
+                    minVersions[i] = lastMinVersion;
+                }
+            }
+            for (var i = 0; i < c; i++)
+            {
+                if (minVersions[i] == null)
+                {
+                    continue;
+                }
+                if (versionDefinitions.Max.TryGetValue(versionGroup[i], out maxVersions[i]))
+                {
+                    lastMaxVersion = maxVersions[i];
+                }
+                else
+                {
+                    maxVersions[i] = lastMaxVersion;
+                }
+            }
+
+            for (var i = 0; i < c; i++)
+            {
+                string? tfm = versionGroup[i], minVersion = minVersions[i], maxVersion = maxVersions[i];
+                if (string.IsNullOrEmpty(minVersion) && string.IsNullOrEmpty(maxVersion))
                 {
                     if (string.IsNullOrEmpty(tfm))
                     {

@@ -1,16 +1,18 @@
 {
   "max": {
-    "net5.0":         "17.0.1",
+    "net10.0":        "17.0.1",
 
-    "netcoreapp2.0":  "17.0.1",
+    "netcoreapp3.1":  "17.0.1",
     "netcoreapp1.1":  "11.2.1",
+    "netcoreapp1.0":  "11.2.0",
 
-    "netstandard2.0": "17.0.1",
-    "netstandard1.3": "11.2.1",
+    "netstandard2.1": "17.0.1",
+    "netstandard1.6": "11.2.1",
+    "netstandard1.2": "11.2.0",
 
-    "net461":         "17.0.1",
+    "net481":         "17.0.1",
     "net46":          "13.7.1",
-    "net20":          "10.1.0",
+    "net452":         "10.1.0",
 
     "":               null
   },
