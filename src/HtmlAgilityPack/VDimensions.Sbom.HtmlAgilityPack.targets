@@ -1,5 +1,15 @@
 ﻿<Project>
   <Choose>
+    <When Condition=" '$(TargetFramework)' == 'net11.0' ">
+      <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
+        <PackageVersion Include="HtmlAgilityPack" Version="1.13.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageVersion Include="HtmlAgilityPack" Version="1.12.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
+      </ItemGroup>
+      <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
+        <PackageReference Update="HtmlAgilityPack" Version="1.13.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />
+        <PackageReference Update="HtmlAgilityPack" Version="1.12.0" Condition=" '$(OutputType)' == 'Library' AND '$(IsTestProject)' != 'true' " />
+      </ItemGroup>
+    </When>
     <When Condition=" '$(TargetFramework)' == 'net10.0' ">
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
         <PackageVersion Include="HtmlAgilityPack" Version="1.13.0" Condition=" '$(OutputType)' != 'Library' OR '$(IsTestProject)' == 'true' " />

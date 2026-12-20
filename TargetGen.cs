@@ -421,7 +421,7 @@ public sealed class ReferenceDefinition
     private static readonly string[][] DotnetVersionGroups =
     [
         [
-            /*"net11.0", */"net10.0", "net9.0", "net8.0", "net7.0", "net6.0", "net5.0"
+            "net11.0", "net10.0", "net9.0", "net8.0", "net7.0", "net6.0", "net5.0"
         ],
         [
             "netcoreapp3.1", "netcoreapp3.0",

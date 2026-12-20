@@ -1,5 +1,13 @@
 ﻿<Project>
   <Choose>
+    <When Condition=" '$(TargetFramework)' == 'net11.0' ">
+      <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
+        <PackageVersion Remove="NetLegacySupport.Tuple" />
+      </ItemGroup>
+      <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' != 'true' ">
+        <PackageReference Remove="NetLegacySupport.Tuple" />
+      </ItemGroup>
+    </When>
     <When Condition=" '$(TargetFramework)' == 'net10.0' ">
       <ItemGroup Condition=" '$(ManagePackageVersionsCentrally)' == 'true' ">
         <PackageVersion Remove="NetLegacySupport.Tuple" />
