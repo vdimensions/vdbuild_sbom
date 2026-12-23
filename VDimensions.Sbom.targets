@@ -16,6 +16,7 @@
   <Import Project="src/Microsoft.SourceLink.GitHub/VDimensions.Sbom.Microsoft.SourceLink.GitHub.targets" />
   <Import Project="src/Microsoft.SourceLink.GitLab/VDimensions.Sbom.Microsoft.SourceLink.GitLab.targets" />
   <Import Project="src/Microsoft.SourceLink.Tools/VDimensions.Sbom.Microsoft.SourceLink.Tools.targets" />
+  <Import Project="src/MysqlConnector/VDimensions.Sbom.MysqlConnector.targets" />
   <Import Project="src/NetLegacySupport.Tuple/VDimensions.Sbom.NetLegacySupport.Tuple.targets" />
   <Import Project="src/Newtonsoft.Json/VDimensions.Sbom.Newtonsoft.Json.targets" />
   <Import Project="src/Npgsql/VDimensions.Sbom.Npgsql.targets" />
@@ -25,6 +26,12 @@
   <Import Project="src/Portable.ConcurrentDictionary/VDimensions.Sbom.Portable.ConcurrentDictionary.targets" />
   <Import Project="src/System.Collections.Immutable/VDimensions.Sbom.System.Collections.Immutable.targets" />
   <Import Project="src/System.Configuration.ConfigurationManager/VDimensions.Sbom.System.Configuration.ConfigurationManager.targets" />
+  <Import Project="src/System.Data.Common/VDimensions.Sbom.System.Data.Common.targets" />
+  <Import Project="src/System.Data.DataSetExtensions/VDimensions.Sbom.System.Data.DataSetExtensions.targets" />
+  <Import Project="src/System.Data.Odbc/VDimensions.Sbom.System.Data.Odbc.targets" />
+  <Import Project="src/System.Data.OleDb/VDimensions.Sbom.System.Data.OleDb.targets" />
+  <Import Project="src/System.Data.SqlClient/VDimensions.Sbom.System.Data.SqlClient.targets" />
+  <Import Project="src/System.Data.SQLite.Core/VDimensions.Sbom.System.Data.SQLite.Core.targets" />
   <Import Project="src/System.Diagnostics.TraceSource/VDimensions.Sbom.System.Diagnostics.TraceSource.targets" />
   <Import Project="src/System.Net.Http/VDimensions.Sbom.System.Net.Http.targets" />
   <Import Project="src/System.Numerics.Vectors/VDimensions.Sbom.System.Numerics.Vectors.targets" />

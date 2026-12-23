@@ -1,0 +1,14 @@
+{
+  "max": {
+    "netstandard2.1":   null,
+    "netstandard2.0":   "4.5.0",
+
+    "":                 null
+  },
+  "min": {
+    "netstandard2.1":   null,
+    "netstandard2.0":   "4.5.0",
+
+    "":                 null
+  }
+}

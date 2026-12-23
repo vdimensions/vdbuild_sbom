@@ -1,0 +1,30 @@
+{
+  "max": {
+    "net11.0":          "3.0.0",
+
+    "netcoreapp3.1":    "3.0.0",
+    "netcoreapp1.1":    "1.3.14", // has vulnerabilities
+
+    "netstandard2.1":   "3.0.0",
+    "netstandard1.6":   "1.3.14", // has vulnerabilities
+
+    "net481":           "3.0.0",
+    "net46":            "1.3.14", // has vulnerabilities
+
+    "":                 null
+  },
+  "min": {
+    "net5.0":           "2.6.1",
+
+    "netcoreapp2.0":    "2.6.1",
+    "netcoreapp1.0":    "1.3.10", // has vulnerabilities
+
+    "netstandard2.0":   "2.6.1",
+    "netstandard1.3":   "1.3.10", // has vulnerabilities
+
+    "net461":           "2.6.1",
+    "net45":            "1.3.10", // has vulnerabilities
+
+    "":                 null
+  }
+}

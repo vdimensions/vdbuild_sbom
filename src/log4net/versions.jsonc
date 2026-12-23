@@ -1,25 +1,27 @@
 {
   "max": {
-    "net11.0":        "3.4.0",
+    "net11.0":        "3.6.0",
 
-    "netcoreapp3.1":  "3.4.0",
+    "netcoreapp3.1":  "3.6.0",
+    "netcoreapp1.1":  "2.0.17",  // has vulnerabilities
 
-    "netstandard2.1": "3.4.0",
+    "netstandard2.1": "3.6.0",
+    "netstandard1.6": "2.0.17",  // has vulnerabilities
 
-    "net481":         "3.4.0",
-    "net461":         "3.3.0",
-
-    "":               "3.4.0"
+    "net481":         "3.6.0",
+    "net461":         "3.6.0",
+    "net46":          "2.0.17"
   },
   "min": {
-    "net5.0":         "3.3.0",
+    "net5.0":         "3.6.0",
 
-    "netcoreapp2.0":  "3.3.0",
+    "netcoreapp2.0":  "3.6.0",
+    "netcoreapp1.0":  "2.0.10",  // has vulnerabilities
 
-    "netstandard2.0": "3.3.0",
+    "netstandard2.0": "3.6.0",
+    "netstandard1.3": "2.0.10",  // has vulnerabilities
 
-    "net461":         "3.3.0",
-
-    "":               "3.3.0"
+    "net461":         "3.6.0",
+    "net20":          "2.0.10"  // has vulnerabilities
   }
 }
